@@ -51,25 +51,134 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        } else if (motionEnabled) {
+          entry.target.classList.remove('is-visible');
+        }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
     root.classList.add('motion-ready');
     revealItems.forEach(el => observer.observe(el));
 
-    // Scroll progress & nav link spy
+    // Scroll progress, nav link spy & custom smooth scroll navigation
     const sections = [...document.querySelectorAll('#services, #skills, #work, #certificates, #about, #contact')];
     const navLinks = [...document.querySelectorAll('#navigation a')];
+    let scrollRafId = null;
+    let lastScrollY = window.scrollY || 0;
+
+    function cancelSmoothScroll() {
+      if (scrollRafId) {
+        cancelAnimationFrame(scrollRafId);
+        scrollRafId = null;
+        root.classList.remove('is-programmatic-scroll');
+      }
+    }
+
+    window.addEventListener('wheel', cancelSmoothScroll, { passive: true });
+    window.addEventListener('touchstart', cancelSmoothScroll, { passive: true });
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function smoothScrollToTarget(targetEl, hash) {
+      cancelSmoothScroll();
+
+      const startY = window.scrollY || window.pageYOffset;
+      const header = document.querySelector('.header');
+      const headerOffset = header ? header.offsetHeight + 28 : 96;
+      const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
+
+      let rawTargetY = 0;
+      if (targetEl && hash !== '#main') {
+        rawTargetY = targetEl.getBoundingClientRect().top + startY - headerOffset;
+      }
+      const targetY = Math.min(maxScroll, Math.max(0, rawTargetY));
+      const delta = targetY - startY;
+
+      if (Math.abs(delta) < 4) {
+        window.scrollTo(0, targetY);
+        onScroll();
+        return;
+      }
+
+      // Trigger subtle directional glide feedback on target section
+      if (targetEl && motionEnabled) {
+        const dirClass = delta > 0 ? 'nav-glide-down' : 'nav-glide-up';
+        targetEl.classList.remove('nav-glide-down', 'nav-glide-up');
+        void targetEl.offsetWidth;
+        targetEl.classList.add(dirClass);
+        setTimeout(() => targetEl.classList.remove(dirClass), 950);
+      }
+
+      const duration = motionEnabled
+        ? Math.min(980, Math.max(560, Math.abs(delta) * 0.42))
+        : 0;
+
+      if (duration === 0) {
+        window.scrollTo(0, targetY);
+        onScroll();
+        return;
+      }
+
+      root.classList.add('is-programmatic-scroll');
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = easeInOutCubic(progress);
+
+        window.scrollTo(0, startY + delta * eased);
+        onScroll();
+
+        if (progress < 1) {
+          scrollRafId = requestAnimationFrame(step);
+        } else {
+          scrollRafId = null;
+          root.classList.remove('is-programmatic-scroll');
+          if (hash && history.pushState) {
+            history.pushState(null, '', hash);
+          }
+          onScroll();
+        }
+      }
+
+      scrollRafId = requestAnimationFrame(step);
+    }
+
+    // Bind all in-page section links (navbar tabs, logo, hero & footer CTAs)
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const targetEl = document.querySelector(hash);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        smoothScrollToTarget(targetEl, hash);
+      });
+    });
 
     function onScroll() {
+      const currentY = window.scrollY || 0;
+      if (Math.abs(currentY - lastScrollY) > 2) {
+        root.setAttribute('data-scroll-dir', currentY < lastScrollY ? 'up' : 'down');
+        lastScrollY = currentY;
+      }
       const vh = window.innerHeight || root.clientHeight;
       const max = Math.max(1, root.scrollHeight - vh);
-      root.style.setProperty('--scroll-progress', Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4));
+      root.style.setProperty('--scroll-progress', Math.min(1, Math.max(0, currentY / max)).toFixed(4));
       let current = '';
       sections.forEach(s => {
         if (s.getBoundingClientRect().top < vh * 0.42) current = s.id;
       });
+      // If scrolled to the very bottom, activate the last section (contact)
+      if (currentY + vh >= root.scrollHeight - 24 && sections.length) {
+        current = sections[sections.length - 1].id;
+      }
       navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + current));
     }
     window.addEventListener('scroll', onScroll, { passive: true });
