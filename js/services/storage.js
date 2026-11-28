@@ -24,7 +24,7 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
     if (Array.isArray(value.projects)) {
       result.projects = result.projects.map((p, i) => {
         if (!value.projects[i]) return p;
-        for (const k of ['title', 'subtitle', 'badge', 'visualClass', 'image', 'description', 'tag', 'url', 'actionText']) {
+        for (const k of ['short', 'title', 'subtitle', 'badge', 'visualClass', 'image', 'description', 'tag', 'url', 'actionText']) {
           if (typeof value.projects[i]?.[k] === 'string') p[k] = value.projects[i][k];
         }
         return p;
@@ -38,6 +38,8 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
           if (!validCustomCerts[i]) return c;
           const userC = validCustomCerts[i];
           return {
+            id: c.id,
+            partOf: c.partOf,
             title: userC.title || c.title,
             issuer: userC.issuer || c.issuer,
             date: userC.date || c.date,
@@ -94,7 +96,7 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
       return {
         provider: 'gemini',
         apiKey: '',
-        model: 'gemini-1.5-flash',
+        model: 'gemini-flash-latest',
         endpoint: ''
       };
     },

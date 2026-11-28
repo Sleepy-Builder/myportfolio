@@ -9,6 +9,18 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
 (function(components, utils) {
   'use strict';
 
+  // Show "Download CV" buttons only when the PDF is actually deployed (no broken links).
+  components.revealCvLinks = function() {
+    const links = document.querySelectorAll('.cv-link');
+    if (!links.length) return;
+    fetch(links[0].getAttribute('href'), { method: 'HEAD', cache: 'no-store' })
+      .then(res => {
+        if (!res.ok) return;
+        links.forEach(a => { a.hidden = false; });
+      })
+      .catch(() => {});
+  };
+
   components.populatePortfolio = function(data) {
     if (!data) return;
 

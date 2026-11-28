@@ -1,6 +1,6 @@
 /**
  * Andrew G. Palaran — DrewBot AI Client Service
- * Orchestrates calls to Gemini 1.5 Flash, OpenAI GPT-4o Mini, serverless cloud LLM, and offline knowledge fallback.
+ * Orchestrates calls to Gemini Flash, OpenAI GPT-4o Mini, serverless cloud LLM, and offline knowledge fallback.
  */
 
 window.PortfolioApp = window.PortfolioApp || {};
@@ -9,8 +9,21 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
 (function(services, config, storage) {
   'use strict';
 
+  // Gemini 1.5 models are retired; this alias always points at Google's current Flash model.
+  const GEMINI_MODEL = 'gemini-flash-latest';
+  const REQUEST_TIMEOUT_MS = 9000;
+
+  function timeoutSignal(ms) {
+    if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+      return AbortSignal.timeout(ms);
+    }
+    const ctrl = new AbortController();
+    setTimeout(() => ctrl.abort(), ms);
+    return ctrl.signal;
+  }
+
   async function callGemini(key, query, history) {
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
     const contents = [];
 
     (history || []).slice(-4).forEach(h => {
@@ -27,6 +40,7 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
 
     const resp = await fetch(geminiUrl, {
       method: 'POST',
+      signal: timeoutSignal(REQUEST_TIMEOUT_MS),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         systemInstruction: {
@@ -60,6 +74,7 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
 
     const resp = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
+      signal: timeoutSignal(REQUEST_TIMEOUT_MS),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${key}`
@@ -90,33 +105,24 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
       { role: 'user', content: query }
     ];
 
-    try {
-      const resp = await fetch('https://text.pollinations.ai/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages,
-          model: 'openai',
-          seed: 42
-        })
-      });
+    // Free public endpoint: no key, but no uptime guarantee. Fail fast so the
+    // caller can fall back to the built-in knowledge base.
+    const resp = await fetch('https://text.pollinations.ai/', {
+      method: 'POST',
+      signal: timeoutSignal(REQUEST_TIMEOUT_MS),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages,
+        model: 'openai',
+        seed: 42
+      })
+    });
 
-      if (resp.ok) {
-        const text = await resp.text();
-        if (text && text.trim().length > 0) return text;
-      }
-    } catch (e) {
-      // Fall through to GET endpoint
-    }
-
-    const getUrl = `https://text.pollinations.ai/${encodeURIComponent(query)}?system=${encodeURIComponent(config.DREWBOT_SYSTEM_PROMPT)}`;
-    const getResp = await fetch(getUrl);
-    if (getResp.ok) {
-      const text = await getResp.text();
-      if (text && text.trim().length > 0) return text;
-    }
-
-    throw new Error('Serverless AI endpoint currently unreachable');
+    if (!resp.ok) throw new Error(`Serverless AI endpoint returned status ${resp.status}`);
+    const text = (await resp.text()).trim();
+    // Reject empty bodies and JSON error payloads served with a 200.
+    if (!text || /^\{\s*"error"/.test(text)) throw new Error('Serverless AI endpoint returned no usable answer');
+    return text;
   }
 
   services.drewbotAPI = {
@@ -147,7 +153,7 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
     testConnection: async function(provider, key) {
       if (provider === 'gemini') {
         if (!key) throw new Error('Please enter a Google Gemini API key');
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -159,7 +165,7 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
           const errData = await res.json().catch(() => ({}));
           throw new Error(errData?.error?.message || `Status ${res.status}`);
         }
-        return 'Connected to Gemini 1.5 Flash!';
+        return 'Connected to Gemini Flash!';
       }
 
       if (provider === 'openai') {

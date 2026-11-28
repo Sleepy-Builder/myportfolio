@@ -118,7 +118,7 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
     if (!badge) return;
     const settings = services.storage.getAISettings();
     if (settings.provider === 'gemini' && settings.apiKey) {
-      badge.innerHTML = '● Gemini 1.5 Flash · Genius Mode';
+      badge.innerHTML = '● Gemini Flash · Genius Mode';
     } else if (settings.provider === 'openai' && settings.apiKey) {
       badge.innerHTML = '● OpenAI API · Genius Mode';
     } else {

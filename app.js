@@ -20,6 +20,7 @@ window.PortfolioApp = window.PortfolioApp || {};
 
     // 2. Populate core portfolio text, roles, and contacts
     components.populatePortfolio(data);
+    components.revealCvLinks();
 
     // 3. Render dynamic Bento Skills Grid
     components.renderSkills('skills-bento');

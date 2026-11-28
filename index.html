@@ -6,13 +6,35 @@
   <meta name="description" content="Andrew G. Palaran — BS Information Technology student, Project Manager for WaterWatch GIS, and Full-Stack Web Developer.">
   <meta name="theme-color" content="#f6f4ef">
   <title>Andrew G. Palaran — Project Manager &amp; Full-Stack Developer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="canonical" href="https://sleepy-builder.github.io/myportfolio/">
+
+  <!-- Social link previews (LinkedIn, Facebook, Messenger, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Andrew G. Palaran">
+  <meta property="og:title" content="Andrew G. Palaran — Project Manager &amp; Full-Stack Developer">
+  <meta property="og:description" content="BSIT student at Southern Leyte State University. Project Manager for WaterWatch (GIS water monitoring &amp; forecasting) and full-stack web developer.">
+  <meta property="og:url" content="https://sleepy-builder.github.io/myportfolio/">
+  <meta property="og:image" content="https://sleepy-builder.github.io/myportfolio/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Andrew G. Palaran — Project Manager &amp; Full-Stack Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Andrew G. Palaran — Project Manager &amp; Full-Stack Developer">
+  <meta name="twitter:description" content="BSIT student, WaterWatch GIS Project Manager, and full-stack web developer.">
+  <meta name="twitter:image" content="https://sleepy-builder.github.io/myportfolio/assets/og-image.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <link rel="stylesheet" href="styles.css?v=6">
-</head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="css/showroom.css?v=9"></head>
 <body>
+  <!-- 3D SHOWROOM (default view). The regular page below stays as "Page view". -->
+  <div id="showroom" class="showroom" hidden>
+    <canvas id="showroom-canvas" aria-label="3D showroom of Andrew G. Palaran's portfolio. Use the tour controls at the bottom, or switch to Page view."></canvas>
+  </div>
+
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -37,7 +59,8 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-pill" id="theme-toggle" type="button" aria-label="Switch color theme">&#9679; Slate Mode</button>
+        <button class="theme-pill view-pill" id="view-toggle" type="button" aria-pressed="false"><span aria-hidden="true">◈</span><span class="pill-text">Showroom</span></button>
+        <button class="theme-pill" id="theme-toggle" type="button" aria-label="Switch color theme"><span aria-hidden="true">◐</span><span class="pill-text">Slate Mode</span></button>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
       </div>
     </div>
@@ -65,6 +88,7 @@
 
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary">Explore Works &#x2197;</a>
+            <a href="assets/Andrew-Palaran-CV.pdf" class="btn btn-outline cv-link" download hidden>Download CV &#x2193;</a>
             <a href="#certificates" class="btn btn-outline">Certificates Vault</a>
             <button type="button" class="btn btn-outline drewbot-hero-btn" id="hero-drewbot-trigger" style="border-color:#ea580c;color:var(--text);cursor:pointer;"><span style="color:#ea580c;margin-right:4px;">🤖</span> Ask DrewBot AI</button>
           </div>
@@ -75,7 +99,7 @@
           <div class="portrait-halo" aria-hidden="true"></div>
           <div class="portrait-halo-2" aria-hidden="true"></div>
           <div class="cutout-wrapper" id="tilt-portrait">
-            <img id="portrait-image" src="assets/portrait-cutout.png" alt="Portrait of Andrew G. Palaran">
+            <img id="portrait-image" src="assets/portrait-cutout.png" alt="Portrait of Andrew G. Palaran" width="771" height="904" fetchpriority="high">
           </div>
         </div>
 
@@ -123,19 +147,19 @@
     <div class="metrics-strip" aria-label="Key highlights">
       <div class="metric-box">
         <span class="metric-num">1.403<span>★</span></span>
-        <span class="metric-caption">Current GWA (SLSU)</span>
+        <span class="metric-caption">GWA at SLSU (1.00 = highest)</span>
       </div>
       <div class="metric-box">
         <span class="metric-num">2027</span>
         <span class="metric-caption">Expected BSIT Graduation</span>
       </div>
       <div class="metric-box">
-        <span class="metric-num">4<span>+</span></span>
-        <span class="metric-caption">Featured Projects &amp; Ops</span>
+        <span class="metric-num">5</span>
+        <span class="metric-caption">Live Web Projects</span>
       </div>
       <div class="metric-box">
-        <span class="metric-num">11<span>+</span></span>
-        <span class="metric-caption">Languages, Frameworks &amp; DBs</span>
+        <span class="metric-num">11</span>
+        <span class="metric-caption">Verified Certificates</span>
       </div>
     </div>
 
@@ -233,15 +257,11 @@
           <div class="eyebrow">04 // ACHIEVEMENTS &amp; RECOGNITION</div>
           <h2 id="cert-title">Certificates &amp; Credentials.</h2>
         </div>
-        <p class="section-sub">Verified credentials from Google, IBM, UC Irvine, and Akamai. Browse the single-row carousel or click any credential to view the full certificate and verification link.</p>
+        <p class="section-sub">Verified credentials from Google, IBM, UC Irvine, University of Washington, and Akamai. Click any credential to view the certificate and its verification link.</p>
       </div>
 
       <div class="cert-toolbar">
-        <div class="cert-filters" role="tablist" aria-label="Filter certificates">
-          <button class="filter-btn active" type="button" data-filter="all">All Certificates (11)</button>
-          <button class="filter-btn" type="button" data-filter="ai">Google AI Series (6)</button>
-          <button class="filter-btn" type="button" data-filter="technical">Web, Data &amp; Security (5)</button>
-        </div>
+        <p class="cert-summary">11 certificates &middot; Google AI Essentials specialization (5 courses), plus web, data, IoT &amp; security credentials</p>
         <div class="cert-toolbar-actions" hidden style="display:none;">
           <div class="cert-carousel-nav" aria-label="Carousel navigation">
             <button class="cert-nav-btn" id="cert-prev-btn" type="button" aria-label="Previous certificate" title="Previous certificate">&#x2190;</button>
@@ -283,9 +303,8 @@
           <div class="eyebrow">EXECUTIVE PROFILE</div>
           <h3 style="margin:0 0 14px;font:700 22px var(--font-display)">Building Practical Business Software</h3>
           <p id="about-copy" style="color:var(--text-secondary);margin:0;line-height:1.8">
-            Fourth-year BS Information Technology student at Southern Leyte State University, expecting to graduate in 2027. Project manager for WaterWatch, a web-based GIS water monitoring and forecasting project. Experience in web development, e-commerce, franchising, and inventory management, with an interest in practical business software.
+            I like building software that real businesses actually use. Alongside my IT degree, I have hands-on experience in online selling, franchising, and inventory management, so I approach every project from the operator's side: what slows the team down, what the customer needs to see, and what the numbers should show. On WaterWatch, I lead system planning and delivery for a GIS water monitoring and forecasting platform, and I build client-style websites for restaurants, cafes, hotels, and dealerships.
           </p>
-          <div class="gwa-pill">&#9733; Verified Academic Standing &middot; GWA: 1.403</div>
           <button type="button" class="drewbot-profile-chip-btn" id="drewbot-profile-trigger">
             <span class="drewbot-chip-sparkle">✨</span> Questions about Andrew? <strong>Chat with DrewBot AI</strong> &#x2197;
           </button>
@@ -298,7 +317,7 @@
             <h4 style="margin:0 0 4px;font:700 18px var(--font-display)">BS Information Technology</h4>
             <p style="margin:0 0 4px;color:var(--accent);font:600 13px var(--font-mono)">Southern Leyte State University</p>
             <p style="margin:0;color:var(--text-secondary);font-size:14px">Fourth Year &middot; Expected Graduation: <strong>2027</strong></p>
-            <div class="gwa-pill">Current GWA: 1.403</div>
+            <div class="gwa-pill">&#9733; Current GWA: 1.403 <span style="opacity:.7;font-weight:500">(1.00 = highest)</span></div>
           </div>
           <div class="edu-timeline-item">
             <h4 style="margin:0 0 4px;font:700 17px var(--font-display)">Bontoc, Southern Leyte</h4>
@@ -319,9 +338,14 @@
               Reach out to discuss web development, GIS systems, or business software opportunities.
             </p>
           </div>
-          <a class="btn btn-primary" id="contact-button" href="mailto:andrewgpalaran@gmail.com">
-            Get in touch &#x2197;
-          </a>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn-primary" id="contact-button" href="mailto:andrewgpalaran@gmail.com">
+              Get in touch &#x2197;
+            </a>
+            <a class="btn btn-outline cv-link" href="assets/Andrew-Palaran-CV.pdf" download hidden style="color:#fff;border-color:rgba(255,255,255,0.35)">
+              Download CV &#x2193;
+            </a>
+          </div>
         </div>
 
         <div class="contact-methods">
@@ -369,23 +393,34 @@
   <div id="drewbot-root"></div>
 
   <!-- Modular Client Scripts in Logical Dependency Order -->
-  <script src="js/config/defaults.js"></script>
+  <script src="js/config/defaults.js?v=7"></script>
   <script src="js/config/skills-data.js"></script>
   <script src="js/config/ai-tools-data.js"></script>
   <script src="js/config/drewbot-knowledge.js"></script>
   <script src="js/utils/dom.js"></script>
-  <script src="js/services/storage.js"></script>
-  <script src="js/services/drewbot-api.js"></script>
+  <script src="js/services/storage.js?v=7"></script>
+  <script src="js/services/drewbot-api.js?v=7"></script>
   <script src="js/components/skills-component.js"></script>
-  <script src="js/components/carousel-projects.js?v=4"></script>
-  <script src="js/components/carousel-certs.js"></script>
-  <script src="js/components/cert-viewer.js"></script>
+  <script src="js/components/carousel-projects.js?v=7"></script>
+  <script src="js/components/carousel-certs.js?v=7"></script>
+  <script src="js/components/cert-viewer.js?v=8"></script>
   <script src="js/components/editor-modal.js"></script>
-  <script src="js/components/drewbot-widget.js"></script>
-  <script src="js/components/theme.js"></script>
+  <script src="js/components/drewbot-widget.js?v=7"></script>
+  <script src="js/components/theme.js?v=8"></script>
   <script src="js/components/typewriter.js"></script>
   <script src="js/components/motion.js?v=6"></script>
-  <script src="js/components/portfolio-renderer.js"></script>
-  <script src="app.js"></script>
+  <script src="js/components/portfolio-renderer.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+
+  <!-- 3D Showroom (Three.js r170, pinned) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/showroom/main.js?v=22"></script>
 </body>
 </html>

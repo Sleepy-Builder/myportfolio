@@ -227,6 +227,7 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
 
     certsData.forEach((cert, index) => {
       if (!utils.hasValidImage(cert.image) && !cert.pdf) return;
+      if (cert.partOf) return; // shown inside its specialization's viewer instead
       if (activeFilter !== 'all' && cert.category !== activeFilter) return;
 
       const article = document.createElement('article');
@@ -265,6 +266,10 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
       article.querySelector('h3').textContent = cert.title;
       article.querySelector('.cert-issuer').textContent = cert.issuer;
       article.querySelector('.cert-date').textContent = 'ISSUED · ' + cert.date;
+      const subCount = certsData.filter(c => c.partOf && c.partOf === cert.id).length;
+      if (subCount) {
+        article.querySelector('.cert-issuer').textContent = cert.issuer + ' · includes ' + subCount + ' courses';
+      }
 
       article.addEventListener('click', (e) => handleCertCardClick(index, e));
       article.addEventListener('keydown', (e) => {

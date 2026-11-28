@@ -1,6 +1,4 @@
-  display: none !important;
-}
-
+/* Certificate cards (the stray declarations that used to open this file were removed) */
 .cert-toolbar-actions {
   display: none !important;
 }

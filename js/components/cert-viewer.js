@@ -82,13 +82,18 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
       const viewer = utils.$('cert-viewer');
       if (!viewer) return;
 
-      if (utils.$('viewer-title')) utils.$('viewer-title').textContent = cert.title;
-      if (utils.$('viewer-meta')) utils.$('viewer-meta').textContent = `${cert.issuer} · Issued ${cert.date}`;
+      if (utils.$('cert-viewer-title')) utils.$('cert-viewer-title').textContent = cert.title;
+      if (utils.$('cert-viewer-sub')) utils.$('cert-viewer-sub').textContent = `${cert.issuer} · Issued ${cert.date}`;
 
-      const stage = utils.$('viewer-stage');
+      const stage = utils.$('cert-viewer-stage');
       if (stage) {
         if (utils.hasValidImage(cert.image)) {
-          stage.innerHTML = `<img src="${cert.image}" alt="${cert.title}" style="max-height:68vh;max-width:100%;object-fit:contain;border-radius:12px;box-shadow:var(--shadow-md);" />`;
+          stage.innerHTML = '';
+          const img = document.createElement('img');
+          img.src = cert.image;
+          img.alt = cert.title;
+          img.style.cssText = 'max-height:62vh;max-width:100%;object-fit:contain;border-radius:12px;box-shadow:var(--shadow-md);';
+          stage.appendChild(img);
         } else {
           stage.innerHTML = `
             <div class="cert-placeholder" style="height:260px;">
@@ -97,6 +102,39 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
               <p style="margin:4px 0 0;color:rgba(255,255,255,0.7);font-size:12px">${cert.issuer}</p>
             </div>
           `;
+        }
+
+        // Specializations: list the individual courses (each with its own verify link)
+        stage.parentNode.querySelectorAll('.cert-included').forEach(el => el.remove());
+        const included = certsRef.filter(c => c.partOf && c.partOf === cert.id);
+        if (included.length) {
+          const box = document.createElement('div');
+          box.className = 'cert-included';
+          box.innerHTML = `<p class="cert-included-head">Includes ${included.length} individually verified courses</p><ul></ul>`;
+          const ul = box.querySelector('ul');
+          included.forEach(c => {
+            const li = document.createElement('li');
+            const name = document.createElement('span');
+            name.textContent = c.title;
+            li.appendChild(name);
+            const links = document.createElement('span');
+            links.className = 'cert-included-links';
+            if (c.pdf) {
+              const a = document.createElement('a');
+              a.href = c.pdf; a.target = '_blank'; a.rel = 'noopener noreferrer';
+              a.textContent = 'Certificate';
+              links.appendChild(a);
+            }
+            if (c.verifyUrl) {
+              const a = document.createElement('a');
+              a.href = c.verifyUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+              a.textContent = 'Verify ↗';
+              links.appendChild(a);
+            }
+            li.appendChild(links);
+            ul.appendChild(li);
+          });
+          stage.insertAdjacentElement('afterend', box);
         }
       }
 

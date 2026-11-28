@@ -13,22 +13,25 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
     const themeBtn = utils.$('theme-toggle');
     const html = document.documentElement;
 
+    // Icon + label (the label hides on very small screens)
+    const label = (icon, text) => `<span aria-hidden="true">${icon}</span><span class="pill-text">${text}</span>`;
+
     // Check saved theme
     const savedTheme = localStorage.getItem('andrew_portfolio_theme');
     if (savedTheme === 'slate') {
       html.setAttribute('data-theme', 'slate');
-      if (themeBtn) themeBtn.textContent = '☀ Editorial Light';
+      if (themeBtn) themeBtn.innerHTML = label('☀', 'Editorial Light');
     }
 
     themeBtn?.addEventListener('click', () => {
       const isSlate = html.getAttribute('data-theme') === 'slate';
       if (isSlate) {
         html.removeAttribute('data-theme');
-        themeBtn.textContent = '◐ Slate Mode';
+        themeBtn.innerHTML = label('◐', 'Slate Mode');
         localStorage.setItem('andrew_portfolio_theme', 'light');
       } else {
         html.setAttribute('data-theme', 'slate');
-        themeBtn.textContent = '☀ Editorial Light';
+        themeBtn.innerHTML = label('☀', 'Editorial Light');
         localStorage.setItem('andrew_portfolio_theme', 'slate');
       }
     });

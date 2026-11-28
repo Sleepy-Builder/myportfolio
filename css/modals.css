@@ -1,6 +1,4 @@
-  transition: all 0.25s ease;
-}
-
+/* Floating action buttons & modals */
 .fab-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
