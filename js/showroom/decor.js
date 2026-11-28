@@ -18,7 +18,7 @@ function cabinet(scene, ctx, x, z, facing, items) {
     color: 0xeaf2f4, metalness: 0.9, roughness: 0.04, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide
   });
   const shelfGlass = new THREE.MeshStandardMaterial({ color: 0xdfeceb, metalness: 0.5, roughness: 0.05, transparent: true, opacity: 0.35 });
-  const lacquer = new THREE.MeshPhysicalMaterial({ color: 0xf7f6f3, roughness: 0.25, clearcoat: 0.6 });
+  const lacquer = new THREE.MeshStandardMaterial({ color: 0xf7f6f3, roughness: 0.22, envMapIntensity: 1.2 });
   // Parts that share a material are merged into one mesh (fewer draw calls)
   const parts = new Map();
   const add = (geo, mat, px, py, pz, rx = 0, ry = 0) => {

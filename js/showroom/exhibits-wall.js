@@ -53,7 +53,7 @@ export function buildCertWall(scene, ctx, certificates) {
   const matMat = new THREE.MeshStandardMaterial({ color: 0xf4f1eb, roughness: 0.9 });
   // Backlit lightbox niche with a white lacquer surround (photo refs 4 & 5)
   const boxGlow = new THREE.MeshStandardMaterial({ color: 0xf7f2e8, emissive: 0xfff1dc, emissiveIntensity: 0.55, roughness: 0.9 });
-  const surround = new THREE.MeshPhysicalMaterial({ color: 0xf7f6f3, roughness: 0.25, clearcoat: 0.6 });
+  const surround = new THREE.MeshStandardMaterial({ color: 0xf7f6f3, roughness: 0.22, envMapIntensity: 1.2 });
   ctx.moodTargets.stripMeshes.push(boxGlow);
 
   shown.forEach(({ c, index }, i) => {

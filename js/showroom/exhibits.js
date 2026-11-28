@@ -128,7 +128,7 @@ function buildWelcome(scene, ctx, data, spots) {
 let lacquer = null;
 function buildBooth(scene, ctx, wallPoint, normal, along) {
   const W = 4.6, D = 1.55, H = 3.1, T = 0.14;
-  lacquer ||= new THREE.MeshPhysicalMaterial({ color: 0xf7f6f3, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.15 });
+  lacquer ||= new THREE.MeshStandardMaterial({ color: 0xf7f6f3, roughness: 0.2, envMapIntensity: 1.2 }); // glossy lacquer look, cheap shader
   const g = new THREE.Group();
   const add = (geo, mat, x, y, zz) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, zz); g.add(m); return m; };
   // Group space: x = along the wall, y = up, z = out into the room
@@ -144,12 +144,7 @@ function buildBooth(scene, ctx, wallPoint, normal, along) {
   g.position.copy(wallPoint);
   scene.add(g);
 
-  const led = new THREE.RectAreaLight(0xfff1e0, 2.4, W - 0.4, 0.5);
-  led.position.copy(wallPoint).addScaledVector(normal, D - 0.25).setY(H - 0.02);
-  led.lookAt(led.position.clone().add(new THREE.Vector3(0, -1, 0)).addScaledVector(normal, -0.6));
-  led.userData.base = 2.4;
-  scene.add(led);
-  ctx.moodTargets.strips.push(led);
+  // (the LED strip is a glowing surface only: a real light per booth was too heavy for laptops/phones)
 
   // Side fins are solid: keep people out of them
   [-1, 1].forEach((s) => {
@@ -197,12 +192,6 @@ function buildProject(scene, ctx, project, i, side, z) {
   scene.add(group);
   wallShadow(scene, center.clone().addScaledVector(normal, -0.04), normal, SW + 0.08, SH + 0.08, 0.85);
 
-  // Screen light spilling onto the wall and floor
-  const spill = new THREE.RectAreaLight(0xcfd8ff, 1.4, SW, SH);
-  spill.position.copy(center).addScaledVector(normal, 0.05);
-  spill.lookAt(spill.position.clone().add(normal));
-  scene.add(spill);
-  ctx.spills.push(spill);
 
   buildBooth(scene, ctx, new THREE.Vector3(wallX, 0, z), normal, along);
 
@@ -220,9 +209,6 @@ function buildProject(scene, ctx, project, i, side, z) {
   mount(card, center.clone().addScaledVector(along, 1.72).setY(1.38).addScaledVector(normal, 0.016), normal);
   scene.add(card);
 
-  addSpot(scene, ctx.spots,
-    new THREE.Vector3(wallX, 4.25, z).addScaledVector(normal, 1.6).addScaledVector(along, 1.72),
-    card.position.clone(), 26, 0.22);
 
   return {
     stop: {

@@ -173,7 +173,7 @@ export function buildSkillsWall(scene, ctx, skillsData, z) {
   const clickables = [];
   const faceQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
 
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xf2f0ec, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12 });
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf2f0ec, roughness: 0.2, envMapIntensity: 1.2 });
   const bodyGeo = new THREE.BoxGeometry(TILE, TILE, 0.04);
   const faceGeo = new THREE.PlaneGeometry(TILE - 0.012, TILE - 0.012);
 

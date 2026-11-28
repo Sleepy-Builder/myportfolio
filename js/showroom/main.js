@@ -91,10 +91,13 @@ function setMode(next, { remember = true } = {}) {
 async function boot() {
   const data = app.services.storage.loadData();
   const coarse = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
+  // Modest computers (few cores / little memory) start without the floor reflection, the costliest effect
+  const modest = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   const quality = {
-    reflections: !coarse,
-    reflectionScale: 0.5,
-    pixelRatio: Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2)
+    reflections: !coarse && !modest,
+    reflectionScale: 0.38,
+    // Sharp enough on high-DPI screens without rendering 4x the pixels (biggest single cost on laptops)
+    pixelRatio: Math.min(devicePixelRatio || 1, coarse ? 1 : 1.5)
   };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -274,6 +277,7 @@ async function boot() {
 
   const begin = () => {
     ui.ready();
+    perf.settleUntil = performance.now() + 4500; // judge the frame rate once the walk-in is over
     // Visitors start once all furniture is in place (its colliders shape their paths)
     visitors.ready.then(() => visitors.start(
       (exhibitId) => life.currentStop === nav.current && stops[nav.current]?.id === exhibitId,
@@ -291,8 +295,42 @@ async function boot() {
       }, 700);
     }, 900);
   };
-  if (manager.itemsLoading === 0) begin();
-  else manager.onLoad = begin;
+  // Prepare every shader while the loading screen is still up, so the first walk doesn't stutter
+  const precompileThenBegin = () => {
+    const done = () => begin();
+    if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(done, done);
+    else done();
+  };
+  if (manager.itemsLoading === 0) precompileThenBegin();
+  else manager.onLoad = precompileThenBegin;
+
+  /* ---- Automatic quality: step effects down while the frame rate stays low ---- */
+  const qualitySteps = [
+    () => { if (renderer.getPixelRatio() > 1) renderer.setPixelRatio(1); else return false; },
+    () => { if (!quality.reflections) return false; room.setReflections(false); },
+    () => { life.setEffects(false); visitors.max = 1; },
+    () => renderer.setPixelRatio(0.8),
+    () => renderer.setPixelRatio(0.65)
+  ];
+  // Measuring starts only after loading + the walk-in (begin() sets settleUntil)
+  const perf = { step: 0, frames: 0, time: 0, settleUntil: Infinity, last: performance.now() };
+  function watchPerformance() {
+    const now = performance.now();
+    const ms = now - perf.last;
+    perf.last = now;
+    if (now < perf.settleUntil || ms > 1000) return; // ignore loading, the walk-in and tab switches (not merely slow frames)
+    perf.frames++;
+    perf.time += ms;
+    if (perf.time < 2000) return;
+    const fps = 1000 * perf.frames / perf.time;
+    perf.frames = 0;
+    perf.time = 0;
+    if (fps >= 50 || perf.step >= qualitySteps.length) return; // under ~50 fps already feels choppy on 60 Hz screens
+    // Apply the next step that actually changes something
+    while (perf.step < qualitySteps.length && qualitySteps[perf.step++]() === false);
+    perf.settleUntil = now + 1500;
+    console.info(`Showroom: ${fps.toFixed(0)} fps, lowered quality (level ${perf.step})`);
+  }
 
   addEventListener('resize', () => {
     camera.aspect = innerWidth / innerHeight;
@@ -313,6 +351,7 @@ async function boot() {
     skillsWall.update(dt, life.currentStop === skillsIndex && !nav.tween, clock.elapsedTime);
     renderer.render(scene, camera);
     live.render();
+    watchPerformance();
   };
   engine = {
     pause() { running = false; nav.enabled = false; renderer.setAnimationLoop(null); ui.closePanel(); live.close(); ui.setLiveActive(false); },

@@ -48,6 +48,8 @@ export class Life {
     this.currentStop = -1;
     this.beams = [];
     this.dust = [];
+    this.cones = [];
+    this.effects = true;
     const sprite = dustSprite();
     const perBeam = quality.reflections ? 26 : 14;
 
@@ -74,6 +76,7 @@ export class Life {
         cone.raycast = () => {};
         cone.renderOrder = 3;
         scene.add(cone);
+        this.cones.push(cone);
 
         // Dust motes drifting inside the beam
         const n = perBeam;
@@ -102,6 +105,13 @@ export class Life {
     });
   }
 
+  /** Light beams + dust are pure atmosphere: slow devices turn them off. */
+  setEffects(on) {
+    this.effects = on;
+    this.cones.forEach((c) => { c.visible = on; });
+    this.dust.forEach((d) => { d.pts.visible = on; });
+  }
+
   setMood(evening) {
     this.mood = evening ? { spot: 1.45, beam: 0.22, screen: 1 } : { spot: 1, beam: 0.07, screen: 1 };
   }
@@ -121,7 +131,7 @@ export class Life {
     }
 
     const tmp = new THREE.Vector3();
-    for (const b of this.dust) {
+    for (const b of this.effects ? this.dust : []) {
       const arr = b.pts.geometry.attributes.position.array;
       b.pts.material.opacity = (0.25 + 0.6 * b.ex.act) * (this.mood.beam > 0.1 ? 1 : 0.65);
       b.motes.forEach((m, i) => {

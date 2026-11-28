@@ -96,13 +96,14 @@ export function buildEntrance(scene, ctx) {
   const upY = ROOM.height + 0.36;
   const upH = TOP - 0.4 - upY;
   const upDepth = 4;
-  const upMat = new THREE.MeshStandardMaterial({ color: 0xece9e3, roughness: 0.9 });
+  // Upper floor is only ever seen through the glass from the street: pre-lit (unlit) materials, no light cost
+  const upMat = new THREE.MeshBasicMaterial({ color: 0xdcd8d1 });
   const up = (w, h, x, y, z, rx, ry, m = upMat) => {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
     p.position.set(x, y, z); p.rotation.set(rx, ry, 0); p.raycast = () => {};
     scene.add(p);
   };
-  up(W * 2, upDepth, 0, upY, zF - upDepth / 2, -Math.PI / 2, 0, new THREE.MeshStandardMaterial({ color: 0xbfb8ad, roughness: 0.5 }));
+  up(W * 2, upDepth, 0, upY, zF - upDepth / 2, -Math.PI / 2, 0, new THREE.MeshBasicMaterial({ color: 0xa9a297 }));
   up(W * 2, upDepth, 0, upY + upH, zF - upDepth / 2, Math.PI / 2, 0);
   up(W * 2, upH, 0, upY + upH / 2, zF - upDepth, 0, 0);
   [-1, 1].forEach((s) => up(upDepth, upH, s * W, upY + upH / 2, zF - upDepth / 2, 0, -s * Math.PI / 2));
@@ -112,10 +113,6 @@ export function buildEntrance(scene, ctx) {
     l.position.set(x, upY + upH - 0.02, zF - upDepth / 2);
     scene.add(l);
   });
-  const upLight = new THREE.RectAreaLight(0xfff1e0, 3, W * 2 - 1, upDepth - 0.5);
-  upLight.position.set(0, upY + upH - 0.05, zF - upDepth / 2);
-  upLight.rotation.x = -Math.PI / 2;
-  scene.add(upLight);
   // A marble art panel on the upper back wall
   const art = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.5), new THREE.MeshStandardMaterial({
     map: tiled(ctx.marble.diffuse, 0.6, 0.4), roughness: 0.3 }));
@@ -136,11 +133,6 @@ export function buildEntrance(scene, ctx) {
   walk.position.set(0, sy, zF + ROOM.street.depth / 2);
   walk.raycast = () => {};
   scene.add(walk);
-  // Interior light spilling out through the glass onto the sidewalk
-  const spill = new THREE.RectAreaLight(0xfff0dc, 1.1, W * 2 - 1, 3.6);
-  spill.position.set(0, 2.0, zF + 0.3);
-  spill.lookAt(0, sy, zF + 6);
-  scene.add(spill);
 
   /* ---------------- Sliding glass doors ---------------- */
   // (door jambs are the full-height mullions either side of the opening)

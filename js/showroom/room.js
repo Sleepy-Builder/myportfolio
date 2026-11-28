@@ -53,8 +53,9 @@ export function buildRoom(scene, { loader, maxAniso, quality }) {
     envMapIntensity: 0.7
   });
 
+  let mirror = null;
   if (quality.reflections) {
-    const mirror = new Reflector(new THREE.PlaneGeometry(ROOM.halfW * 2, LEN), {
+    mirror = new Reflector(new THREE.PlaneGeometry(ROOM.halfW * 2, LEN), {
       textureWidth: Math.round(window.innerWidth * quality.reflectionScale),
       textureHeight: Math.round(window.innerHeight * quality.reflectionScale),
       color: 0x6a6a6a,
@@ -62,6 +63,11 @@ export function buildRoom(scene, { loader, maxAniso, quality }) {
     });
     mirror.rotation.x = -Math.PI / 2;
     mirror.position.set(0, 0, MID_Z);
+    // The reflection redraws the whole scene: refresh it every other frame (a soft marble
+    // reflection lagging one frame is invisible) to halve its cost.
+    const renderReflection = mirror.onBeforeRender;
+    let tick = 0;
+    mirror.onBeforeRender = function (...args) { if ((tick++ & 1) === 0) renderReflection.apply(this, args); };
     scene.add(mirror);
     floorMat.transparent = true;
     floorMat.opacity = 0.88;
@@ -171,7 +177,18 @@ export function buildRoom(scene, { loader, maxAniso, quality }) {
     colliders.push({ minX: -1.5, maxX: 1.5, minZ: z - 0.65, maxZ: z + 0.65 });
   });
 
+  /** Live reflections redraw the whole scene every frame: slow devices switch them off. */
+  function setReflections(on) {
+    if (!mirror || mirror.visible === on) return;
+    mirror.visible = on;
+    floorMat.transparent = on;
+    floorMat.opacity = on ? 0.88 : 1;
+    floorMat.roughness = on ? 0.3 : 0.22; // a touch glossier so the HDRI still gives a polished sheen
+    floorMat.needsUpdate = true;
+  }
+
   return {
+    setReflections,
     marble,
     brass,
     walkable,
