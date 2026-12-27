@@ -43,10 +43,10 @@ html[data-theme="dark"] .project-visual-frame {
   background: radial-gradient(circle at 50% 30%, #ccfbf1 0%, #f0fdfa 100%);
 }
 .visual-cafe {
-  background: radial-gradient(circle at 50% 30%, #ffedd5 0%, #fff7ed 100%);
+  background: radial-gradient(circle at 50% 30%, #4f46e5 0%, #4f46e5 100%);
 }
 .visual-food {
-  background: radial-gradient(circle at 50% 30%, #fef3c7 0%, #fffbeb 100%);
+  background: radial-gradient(circle at 50% 30%, #4f46e5 0%, #4f46e5 100%);
 }
 .visual-commerce {
   background: radial-gradient(circle at 50% 30%, #2a203f 0%, #151622 100%);
@@ -124,7 +124,7 @@ html[data-theme="dark"] .project-visual-frame {
 .gis-chart span {
   flex: 1;
   border-radius: 2px 2px 0 0;
-  background: linear-gradient(180deg, #ea580c, rgba(234, 88, 12, 0.3));
+  background: linear-gradient(180deg, var(--accent), rgba(35, 80, 224, 0.3));
 }
 .gis-chart span:nth-child(1) { height: 45%; }
 .gis-chart span:nth-child(2) { height: 72%; }
@@ -163,7 +163,7 @@ html[data-theme="dark"] .project-card-details h3 {
 
 .project-card-subtitle {
   font: 600 13.5px/1.35 var(--font-sans);
-  color: #ea580c;
+  color: var(--accent);
   margin: 0 0 8px;
   display: block;
 }
@@ -223,20 +223,20 @@ html[data-theme="dark"] .project-card-details .tag {
   font: 700 13.5px var(--font-sans);
   padding: 11px 24px;
   border-radius: 999px;
-  background-color: #ea580c;
+  background-color: var(--accent);
   color: #ffffff !important;
   border: none;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+  box-shadow: 0 4px 14px rgba(35, 80, 224, 0.3);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
 }
 
 .project-action-btn:hover {
-  background-color: #c2410c;
+  background-color: var(--accent-hover);
   color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(234, 88, 12, 0.42);
+  box-shadow: 0 8px 18px rgba(35, 80, 224, 0.42);
 }
 
 .project-action-btn:active {

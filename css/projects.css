@@ -44,14 +44,14 @@
   z-index: 10;
   pointer-events: auto;
   background: #ffffff;
-  border: 1.5px solid var(--accent, #ea580c);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(234, 88, 12, 0.14);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(35, 80, 224, 0.14);
 }
 
 html[data-theme="slate"] .project-showcase-card.is-active,
 html[data-theme="dark"] .project-showcase-card.is-active {
   background: #14161f;
-  border-color: #ea580c;
+  border-color: var(--accent);
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
 }
 
@@ -129,11 +129,11 @@ html[data-theme="dark"] .proj-nav-btn {
 }
 
 .proj-nav-btn:hover {
-  background: var(--accent, #ea580c);
+  background: var(--accent);
   color: #ffffff;
-  border-color: var(--accent, #ea580c);
+  border-color: var(--accent);
   transform: translateY(-50%) scale(1.1);
-  box-shadow: 0 8px 20px var(--accent-glow, rgba(234, 88, 12, 0.35));
+  box-shadow: 0 8px 20px var(--accent-glow, rgba(35, 80, 224, 0.35));
 }
 
 .proj-nav-btn:active {
@@ -166,15 +166,15 @@ html[data-theme="dark"] .proj-dot {
 }
 
 .proj-dot:hover {
-  background: var(--accent, #ea580c);
+  background: var(--accent);
   transform: scale(1.2);
 }
 
 .proj-dot.active {
   width: 22px;
   border-radius: 999px;
-  background: var(--accent, #ea580c);
-  box-shadow: 0 0 8px var(--accent-glow, rgba(234, 88, 12, 0.4));
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow, rgba(35, 80, 224, 0.4));
 }
 
 @media (max-width: 900px) {

@@ -24,7 +24,7 @@ window.PortfolioApp.services = window.PortfolioApp.services || {};
     if (Array.isArray(value.projects)) {
       result.projects = result.projects.map((p, i) => {
         if (!value.projects[i]) return p;
-        for (const k of ['title', 'subtitle', 'badge', 'visualClass', 'image', 'description', 'tag', 'url', 'actionText']) {
+        for (const k of ['title', 'subtitle', 'badge', 'visualClass', 'image', 'kind', 'what', 'part', 'code', 'tag', 'url', 'actionText']) {
           if (typeof value.projects[i]?.[k] === 'string') p[k] = value.projects[i][k];
         }
         return p;

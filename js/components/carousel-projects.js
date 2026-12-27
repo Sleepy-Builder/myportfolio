@@ -28,28 +28,10 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
           </div>
         `;
       } else {
-        // Special commerce dashboard mockup for project 5 (matching reference design)
         visualMarkup = `
           <div class="project-visual-frame visual-commerce">
-            <span class="project-top-badge" id="p${idx}-badge">${proj.badge || 'BUSINESS OPERATIONS · DIGITAL SALES'}</span>
-            <div class="commerce-mockup">
-              <div style="font:700 11px var(--font-mono);color:#fdba74;margin-bottom:10px;letter-spacing:0.8px;">DIGITAL SALES &amp; INVENTORY</div>
-              <div class="commerce-stat-grid" style="grid-template-columns:1fr 1fr;">
-                <div class="commerce-stat-box">
-                  <span class="c-stat-label">Total Orders</span>
-                  <span class="c-stat-val">1,420+</span>
-                  <span class="c-stat-sub">+9.1% growth</span>
-                </div>
-                <div class="commerce-stat-box">
-                  <span class="c-stat-label">Inventory SKUs</span>
-                  <span class="c-stat-val">850</span>
-                  <span class="c-stat-sub">Tracked Live</span>
-                </div>
-              </div>
-              <div class="gis-chart">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
+            <span class="project-top-badge" id="p${idx}-badge">${proj.badge}</span>
+            <ul class="operations-list"><li>Online selling</li><li>Franchising</li><li>Inventory</li></ul>
           </div>
         `;
       }
@@ -58,16 +40,21 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
       const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
       const actionBtnMarkup = `
         <a class="project-action-btn" id="p${idx}-link" href="${proj.url || '#contact'}" ${targetAttr}>
-          ${proj.actionText || 'View Live Demo ↗'}
+          ${proj.actionText || 'Open site ↗'}
         </a>
+        ${proj.code ? `<a class="btn btn-outline project-code-btn" href="${proj.code}" target="_blank" rel="noopener noreferrer">View code ↗</a>` : ''}
       `;
 
       article.innerHTML = `
         ${visualMarkup}
         <div class="project-card-details">
+          <span class="project-kind ${proj.tone || ''}">${proj.kind}</span>
           <h3 id="p${idx}-title">${proj.title}</h3>
           <span class="project-card-subtitle">${proj.subtitle || ''}</span>
-          <p class="project-desc" id="p${idx}-description">${proj.description}</p>
+          <dl class="project-explain">
+            <div><dt>What it is</dt><dd>${proj.what}</dd></div>
+            <div><dt>My part</dt><dd>${proj.part}</dd></div>
+          </dl>
           <div class="tag-row">
             <span class="tag" id="p${idx}-tag">${proj.tag}</span>
           </div>
@@ -105,6 +92,8 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
         card.setAttribute('aria-hidden', 'true');
       }
     });
+
+    cards.forEach((card, idx) => card.querySelectorAll('a').forEach((a) => { a.tabIndex = idx === activeIndex ? 0 : -1; }));
 
     dots.forEach((dot, idx) => {
       dot.classList.toggle('active', idx === activeIndex);

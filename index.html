@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Andrew G. Palaran — BS Information Technology student, Project Manager for WaterWatch GIS, and Full-Stack Web Developer.">
-  <meta name="theme-color" content="#f6f4ef">
+  <meta name="theme-color" content="#ffffff">
   <title>Andrew G. Palaran — Project Manager &amp; Full-Stack Developer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d3fc4'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EAP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -37,7 +38,7 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-pill" id="theme-toggle" type="button" aria-label="Switch color theme">&#9679; Slate Mode</button>
+        <button class="theme-pill" id="theme-toggle" type="button" aria-label="Switch color theme">&#9680; Dark mode</button>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
       </div>
     </div>
@@ -66,7 +67,7 @@
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary">Explore Works &#x2197;</a>
             <a href="#certificates" class="btn btn-outline">Certificates Vault</a>
-            <button type="button" class="btn btn-outline drewbot-hero-btn" id="hero-drewbot-trigger" style="border-color:#ea580c;color:var(--text);cursor:pointer;"><span style="color:#ea580c;margin-right:4px;">🤖</span> Ask DrewBot AI</button>
+            <button type="button" class="btn btn-outline drewbot-hero-btn" id="hero-drewbot-trigger"><span style="margin-right:4px;">🤖</span> Ask DrewBot AI</button>
           </div>
         </div>
 
@@ -75,7 +76,7 @@
           <div class="portrait-halo" aria-hidden="true"></div>
           <div class="portrait-halo-2" aria-hidden="true"></div>
           <div class="cutout-wrapper" id="tilt-portrait">
-            <img id="portrait-image" src="assets/portrait-cutout.png" alt="Portrait of Andrew G. Palaran">
+            <img id="portrait-image" src="assets/portrait-cutout.png?v=11" alt="Portrait of Andrew G. Palaran">
           </div>
         </div>
 
@@ -130,8 +131,8 @@
         <span class="metric-caption">Expected BSIT Graduation</span>
       </div>
       <div class="metric-box">
-        <span class="metric-num">4<span>+</span></span>
-        <span class="metric-caption">Featured Projects &amp; Ops</span>
+        <span class="metric-num">5</span>
+        <span class="metric-caption">Web Projects</span>
       </div>
       <div class="metric-box">
         <span class="metric-num">11<span>+</span></span>
@@ -201,7 +202,7 @@
           <div class="eyebrow">03 // SELECTED PROJECTS &amp; EXPERIENCE</div>
           <h2 id="work-title">Recent Projects.</h2>
         </div>
-        <p class="section-sub">Interactive showcase of live web platforms, GIS water monitoring systems, and commercial business operations.</p>
+        <p class="section-sub">One real system I manage, plus web design projects I built to practice. Each card explains what it is.</p>
       </div>
 
       <div class="projects-carousel-shell" id="projects-carousel-shell" tabindex="0" role="region" aria-label="Projects 3D Coverflow Carousel">
@@ -218,7 +219,7 @@
           <button class="proj-dot active" type="button" data-slide="0" aria-label="Slide 1: WaterWatch" aria-selected="true"></button>
           <button class="proj-dot" type="button" data-slide="1" aria-label="Slide 2: Apex Horizon Motors" aria-selected="false"></button>
           <button class="proj-dot" data-slide="2" type="button" aria-label="Slide 3: EaseStay Resort" aria-selected="false"></button>
-          <button class="proj-dot" data-slide="3" type="button" aria-label="Slide 4: Uncle Brew Cafe" aria-selected="false"></button>
+          <button class="proj-dot" data-slide="3" type="button" aria-label="Slide 4: Uncle Brew" aria-selected="false"></button>
           <button class="proj-dot" data-slide="4" type="button" aria-label="Slide 5: Big Daddy's Cup" aria-selected="false"></button>
           <button class="proj-dot" data-slide="5" type="button" aria-label="Slide 6: Practical Operations" aria-selected="false"></button>
         </div>
@@ -233,7 +234,7 @@
           <div class="eyebrow">04 // ACHIEVEMENTS &amp; RECOGNITION</div>
           <h2 id="cert-title">Certificates &amp; Credentials.</h2>
         </div>
-        <p class="section-sub">Verified credentials from Google, IBM, UC Irvine, and Akamai. Browse the single-row carousel or click any credential to view the full certificate and verification link.</p>
+        <p class="section-sub">Verified credentials from Google, IBM, UC Irvine, and Akamai. Browse the single-row carousel or click any credential to see the full certificate, the PDF and the verification link.</p>
       </div>
 
       <div class="cert-toolbar">
@@ -369,23 +370,23 @@
   <div id="drewbot-root"></div>
 
   <!-- Modular Client Scripts in Logical Dependency Order -->
-  <script src="js/config/defaults.js"></script>
-  <script src="js/config/skills-data.js"></script>
-  <script src="js/config/ai-tools-data.js"></script>
-  <script src="js/config/drewbot-knowledge.js"></script>
-  <script src="js/utils/dom.js"></script>
-  <script src="js/services/storage.js"></script>
-  <script src="js/services/drewbot-api.js"></script>
-  <script src="js/components/skills-component.js"></script>
-  <script src="js/components/carousel-projects.js?v=4"></script>
-  <script src="js/components/carousel-certs.js"></script>
-  <script src="js/components/cert-viewer.js"></script>
-  <script src="js/components/editor-modal.js"></script>
-  <script src="js/components/drewbot-widget.js"></script>
-  <script src="js/components/theme.js"></script>
-  <script src="js/components/typewriter.js"></script>
-  <script src="js/components/motion.js?v=6"></script>
-  <script src="js/components/portfolio-renderer.js"></script>
-  <script src="app.js"></script>
+  <script src="js/config/defaults.js?v=11"></script>
+  <script src="js/config/skills-data.js?v=11"></script>
+  <script src="js/config/ai-tools-data.js?v=11"></script>
+  <script src="js/config/drewbot-knowledge.js?v=11"></script>
+  <script src="js/utils/dom.js?v=11"></script>
+  <script src="js/services/storage.js?v=11"></script>
+  <script src="js/services/drewbot-api.js?v=11"></script>
+  <script src="js/components/skills-component.js?v=11"></script>
+  <script src="js/components/carousel-projects.js?v=11"></script>
+  <script src="js/components/carousel-certs.js?v=11"></script>
+  <script src="js/components/cert-viewer.js?v=11"></script>
+  <script src="js/components/editor-modal.js?v=11"></script>
+  <script src="js/components/drewbot-widget.js?v=11"></script>
+  <script src="js/components/theme.js?v=11"></script>
+  <script src="js/components/typewriter.js?v=11"></script>
+  <script src="js/components/motion.js?v=11"></script>
+  <script src="js/components/portfolio-renderer.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

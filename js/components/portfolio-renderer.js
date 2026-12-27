@@ -30,7 +30,6 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
     if (Array.isArray(data.projects)) {
       data.projects.forEach((p, i) => {
         if (utils.$('p' + i + '-title')) utils.$('p' + i + '-title').textContent = p.title;
-        if (utils.$('p' + i + '-description')) utils.$('p' + i + '-description').textContent = p.description;
         if (utils.$('p' + i + '-tag')) utils.$('p' + i + '-tag').textContent = p.tag;
         const link = utils.$('p' + i + '-link');
         if (link && link.tagName === 'A') {

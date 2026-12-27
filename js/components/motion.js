@@ -17,12 +17,11 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
     // Spotlight cursor effect on cards
     document.addEventListener('pointermove', (e) => {
       if (!motionEnabled) return;
-      document.querySelectorAll('.studio-card, .bento-card, .project-showcase-card').forEach(card => {
-        const rect = card.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
+      const card = e.target.closest?.('.studio-card, .bento-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
     });
 
     // 3D Portrait tilt
@@ -219,7 +218,7 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
 
             ctx.beginPath();
             ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(234, 88, 12, 0.28)';
+            ctx.fillStyle = 'rgba(35, 80, 224, 0.28)';
             ctx.fill();
 
             for (let j = i + 1; j < nodes.length; j++) {
@@ -229,7 +228,7 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
                 ctx.beginPath();
                 ctx.moveTo(n.x, n.y);
                 ctx.lineTo(m.x, m.y);
-                ctx.strokeStyle = `rgba(234, 88, 12, ${(1 - dist / 140) * 0.1})`;
+                ctx.strokeStyle = `rgba(35, 80, 224, ${(1 - dist / 140) * 0.1})`;
                 ctx.stroke();
               }
             }

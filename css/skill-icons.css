@@ -24,9 +24,9 @@
 
 /* Custom Accent Colors for SVGs */
 .icon-accent-orange {
-  color: #ea580c;
-  background: rgba(234, 88, 12, 0.1);
-  border-color: rgba(234, 88, 12, 0.25);
+  color: var(--accent);
+  background: rgba(35, 80, 224, 0.1);
+  border-color: rgba(35, 80, 224, 0.25);
 }
 
 .icon-accent-teal {
@@ -37,8 +37,8 @@
 
 .icon-accent-indigo {
   color: #4f46e5;
-  background: rgba(79, 70, 229, 0.1);
-  border-color: rgba(79, 70, 229, 0.25);
+  background: rgba(35, 80, 224, 0.1);
+  border-color: rgba(35, 80, 224, 0.25);
 }
 
 .icon-accent-blue {
@@ -54,9 +54,9 @@
 }
 
 .icon-accent-amber {
-  color: #d97706;
-  background: rgba(217, 119, 6, 0.1);
-  border-color: rgba(217, 119, 6, 0.25);
+  color: #4f46e5;
+  background: rgba(35, 80, 224, 0.1);
+  border-color: rgba(35, 80, 224, 0.25);
 }
 
 .icon-accent-emerald {
@@ -78,15 +78,15 @@
 }
 
 .icon-accent-terracotta {
-  color: #d97757;
-  background: rgba(217, 119, 87, 0.1);
-  border-color: rgba(217, 119, 87, 0.25);
+  color: #4f46e5;
+  background: rgba(35, 80, 224, 0.1);
+  border-color: rgba(35, 80, 224, 0.25);
 }
 
 .icon-accent-rose {
-  color: #f43f5e;
-  background: rgba(244, 63, 94, 0.1);
-  border-color: rgba(244, 63, 94, 0.25);
+  color: #4f46e5;
+  background: rgba(35, 80, 224, 0.1);
+  border-color: rgba(35, 80, 224, 0.25);
 }
 
 .icon-accent-violet {
@@ -96,9 +96,9 @@
 }
 
 html[data-theme="slate"] .icon-accent-orange {
-  color: #fb923c;
-  background: rgba(251, 146, 60, 0.15);
-  border-color: rgba(251, 146, 60, 0.3);
+  color: #8b9098;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 html[data-theme="slate"] .icon-accent-teal {
@@ -126,9 +126,9 @@ html[data-theme="slate"] .icon-accent-purple {
 }
 
 html[data-theme="slate"] .icon-accent-amber {
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.15);
-  border-color: rgba(251, 191, 36, 0.3);
+  color: #4f46e5;
+  background: rgba(35, 80, 224, 0.15);
+  border-color: rgba(35, 80, 224, 0.3);
 }
 
 html[data-theme="slate"] .icon-accent-emerald {
@@ -150,15 +150,15 @@ html[data-theme="slate"] .icon-accent-openai {
 }
 
 html[data-theme="slate"] .icon-accent-terracotta {
-  color: #fb923c;
-  background: rgba(251, 146, 60, 0.15);
-  border-color: rgba(251, 146, 60, 0.3);
+  color: #8b9098;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 html[data-theme="slate"] .icon-accent-rose {
-  color: #fb7185;
-  background: rgba(251, 113, 133, 0.15);
-  border-color: rgba(251, 113, 133, 0.3);
+  color: #4f46e5;
+  background: rgba(35, 80, 224, 0.15);
+  border-color: rgba(35, 80, 224, 0.3);
 }
 
 html[data-theme="slate"] .icon-accent-violet {

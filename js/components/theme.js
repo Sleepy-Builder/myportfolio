@@ -17,18 +17,18 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
     const savedTheme = localStorage.getItem('andrew_portfolio_theme');
     if (savedTheme === 'slate') {
       html.setAttribute('data-theme', 'slate');
-      if (themeBtn) themeBtn.textContent = '☀ Editorial Light';
+      if (themeBtn) themeBtn.textContent = '☀ Light mode';
     }
 
     themeBtn?.addEventListener('click', () => {
       const isSlate = html.getAttribute('data-theme') === 'slate';
       if (isSlate) {
         html.removeAttribute('data-theme');
-        themeBtn.textContent = '◐ Slate Mode';
+        themeBtn.textContent = '◐ Dark mode';
         localStorage.setItem('andrew_portfolio_theme', 'light');
       } else {
         html.setAttribute('data-theme', 'slate');
-        themeBtn.textContent = '☀ Editorial Light';
+        themeBtn.textContent = '☀ Light mode';
         localStorage.setItem('andrew_portfolio_theme', 'slate');
       }
     });

@@ -20,7 +20,7 @@
   align-items: center;
   gap: 10px;
   background-color: #ffffff;
-  border: 1.5px solid #ea580c;
+  border: 1.5px solid var(--accent);
   color: #15161a;
   padding: 10px 20px;
   border-radius: 999px;
@@ -32,10 +32,10 @@
 
 .drewbot-messenger-trigger:hover {
   transform: translateY(-3px) scale(1.03);
-  background-color: #ea580c;
-  border-color: #ea580c;
+  background-color: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
-  box-shadow: 0 14px 32px rgba(234, 88, 12, 0.3);
+  box-shadow: 0 14px 32px rgba(35, 80, 224, 0.3);
 }
 
 .drewbot-messenger-trigger:hover .drewbot-trigger-label {
@@ -75,7 +75,7 @@
   height: 535px;
   max-height: calc(100vh - 120px);
   background-color: #ffffff;
-  border: 1.5px solid rgba(234, 88, 12, 0.4);
+  border: 1.5px solid rgba(35, 80, 224, 0.4);
   border-radius: 20px;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.16);
   display: flex;
@@ -123,8 +123,8 @@
   height: 38px;
   min-width: 38px;
   border-radius: 12px;
-  background-color: #ea580c;
-  border: 1px solid #fb923c;
+  background-color: var(--accent);
+  border: 1px solid #8b9098;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -152,8 +152,8 @@
 .drewbot-popup-verified {
   font-size: 11px;
   color: #ffffff;
-  background-color: #ea580c;
-  border: 1px solid #fb923c;
+  background-color: var(--accent);
+  border: 1px solid #8b9098;
   width: 16px;
   height: 16px;
   display: inline-flex;
@@ -165,7 +165,7 @@
 .drewbot-popup-status {
   display: block;
   font: 600 11.5px var(--font-mono);
-  color: #ea580c;
+  color: var(--accent);
   letter-spacing: 0.01em;
 }
 
@@ -190,9 +190,9 @@
 }
 
 .drewbot-icon-btn:hover {
-  background-color: #ea580c;
+  background-color: var(--accent);
   color: #ffffff;
-  border-color: #ea580c;
+  border-color: var(--accent);
   transform: translateY(-1px);
 }
 
@@ -250,7 +250,7 @@
   flex-direction: column;
   gap: 6px;
   font: 600 12px var(--font-mono);
-  color: #ea580c;
+  color: var(--accent);
 }
 
 .drewbot-select, .drewbot-setting-input {
@@ -265,8 +265,8 @@
 }
 
 .drewbot-select:focus, .drewbot-setting-input:focus {
-  border-color: #ea580c;
-  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(35, 80, 224, 0.2);
 }
 
 .drewbot-select option {

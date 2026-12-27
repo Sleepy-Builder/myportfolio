@@ -16,8 +16,6 @@
   gap: 20px;
   padding: 12px 22px;
   background: var(--surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border);
   border-radius: 999px;
   box-shadow: var(--shadow-sm);
@@ -75,7 +73,7 @@
 .nav-links a:hover,
 .nav-links a.is-active {
   color: var(--text);
-  background: rgba(234, 88, 12, 0.1);
+  background: rgba(35, 80, 224, 0.1);
 }
 
 .nav-links a.nav-cta {

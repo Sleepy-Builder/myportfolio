@@ -6,7 +6,7 @@
 window.PortfolioApp = window.PortfolioApp || {};
 window.PortfolioApp.config = window.PortfolioApp.config || {};
 
-window.PortfolioApp.config.STORAGE_KEY = 'andrew-editorial-portfolio-v15';
+window.PortfolioApp.config.STORAGE_KEY = 'andrew-editorial-portfolio-v16';
 
 window.PortfolioApp.config.defaultData = {
   name: 'Andrew G. Palaran',
@@ -18,72 +18,85 @@ window.PortfolioApp.config.defaultData = {
   facebook: 'https://www.facebook.com/andrew.palaran.5',
   github: 'https://github.com/Sleepy-Builder',
   linkedin: 'https://www.linkedin.com/in/andrew-palaran-30b18844a',
+  // kind: small label. what / part: the short explanation shown on each card.
   projects: [
     {
-      title: 'WATERWATCH | GIS WATER MONITORING & FORECASTING',
-      subtitle: 'Web-based GIS Mapping, Real-Time Monitoring & Predictive Forecasting',
-      badge: 'PROJECT MANAGER · LIVE GIS PLATFORM',
-      visualClass: 'visual-gis',
+      title: 'WaterWatch',
+      subtitle: 'Water quality monitoring for Maasin City',
+      kind: 'Live system · Project Manager',
+      tone: 'is-live',
+      badge: 'GIS WEB PLATFORM',
       image: 'assets/project-waterwatch.jpg',
-      description: 'Web-based project combining GIS mapping, real-time water monitoring, and predictive forecasting. Served as Project Manager leading system planning and delivery.',
-      tag: 'GIS · Water Monitoring · Forecasting · Project Manager',
+      what: 'A web system that maps water sources and household risks, so residents and health staff can see which water is safe.',
+      part: 'Project Manager. I planned the work and led the team that delivered it.',
+      tag: 'GIS mapping · Monitoring · Forecasting',
       url: 'https://waterwatch.tortor.org',
-      actionText: 'View Live Demo (waterwatch.tortor.org) ↗'
+      actionText: 'Open live site ↗'
     },
     {
-      title: 'APEX HORIZON MOTORS | VIRTUAL SHOWROOM & CONCIERGE',
-      subtitle: 'Authentic Luxury Inventory, Financial Calculator & Virtual Concierge',
-      badge: 'FRONTEND DEVELOPER · VIRTUAL SHOWROOM',
-      visualClass: 'visual-auto',
+      title: 'Apex Horizon Motors',
+      subtitle: 'Car dealership website',
+      kind: 'Example school project · Web design',
+      badge: 'SAMPLE WEBSITE',
       image: 'assets/project-cardealership.jpg',
-      description: 'Modern automotive dealership platform built with Vue 3 and Tailwind CSS featuring authentic vehicle inventories, verified VINs, live finance calculation, side-by-side vehicle comparisons, and an AI virtual concierge.',
-      tag: 'Vue 3 · Tailwind CSS · Automotive E-Commerce · Interactive Concierge',
+      what: 'A made-up car dealership. Visitors can browse cars, compare them, and estimate a monthly payment.',
+      part: 'I designed and built the pages. The company, cars and prices are samples.',
+      tag: 'Vue 3 · Tailwind CSS · Responsive design',
       url: 'https://sleepy-builder.github.io/car_dealership/',
-      actionText: 'View Virtual Showroom ↗'
+      code: 'https://github.com/Sleepy-Builder/car_dealership',
+      actionText: 'Open sample site ↗'
     },
     {
-      title: 'EASESTAY | LUXURY HOTEL & RESORT',
-      subtitle: 'Accessible Luxury Hotel & Resort Booking Platform',
-      badge: 'FULL-STACK DEVELOPER · HOSPITALITY UI',
-      visualClass: 'visual-hospitality',
+      title: 'EaseStay',
+      subtitle: 'Hotel and resort website',
+      kind: 'Web design project',
+      badge: 'SAMPLE WEBSITE',
       image: 'assets/project-easestay.jpg',
-      description: 'Modern luxury hotel and resort web application featuring room & suite bookings, interactive amenities showcases, fine dining galleries, and mobile-optimized guest hospitality UI.',
-      tag: 'Web Development · Hospitality UI · Booking System · Responsive Design',
+      what: 'A sample hotel site with a room list, photo gallery, dining page and a booking form.',
+      part: 'I designed and built the pages. The hotel and its rates are samples.',
+      tag: 'TypeScript · CSS · Responsive design',
       url: 'https://sleepy-builder.github.io/hotel/',
-      actionText: 'Explore EaseStay Resort ↗'
+      code: 'https://github.com/Sleepy-Builder/hotel',
+      actionText: 'Open sample site ↗'
     },
     {
-      title: 'UNCLE BREW | SAMPLE COFFEE SHOP WEBSITE',
-      subtitle: 'Specialty Coffee Brand, Interactive Menu & Franchising Portal',
-      badge: 'WEB DEVELOPER · COFFEE BRAND UI',
-      visualClass: 'visual-cafe',
+      title: 'Uncle Brew',
+      subtitle: 'Coffee shop website',
+      kind: 'Example school project · Web design',
+      badge: 'SAMPLE WEBSITE',
       image: 'assets/project-unclebrew.jpg',
-      description: 'Created a sample coffee-shop website featuring an interactive drinks menu, branch listings, and franchising content.',
-      tag: 'Web Development · Brand UI · Franchising',
+      what: 'A coffee shop design with a drinks menu, a branch list, a franchise page and a drink builder.',
+      part: 'I designed and built the pages for practice. This is not an official brand website.',
+      tag: 'JavaScript · Tailwind CSS · Supabase',
       url: 'https://sleepy-builder.github.io/unclebrew-website/',
-      actionText: 'View Uncle Brew Cafe ↗'
+      code: 'https://github.com/Sleepy-Builder/unclebrew-website',
+      actionText: 'Open sample site ↗'
     },
     {
-      title: "BIG DADDY'S CUP | CHEESY SILOG & ORDERS PORTAL",
-      subtitle: 'Fast-Casual Food Brand & Interactive Customer Ordering Portal',
-      badge: 'FULL-STACK WEB APP · RESTAURANT UI',
-      visualClass: 'visual-food',
+      title: "Big Daddy's Cup",
+      subtitle: 'Burger and silog restaurant website',
+      kind: 'Example school project · Web design',
+      badge: 'SAMPLE WEBSITE',
       image: 'assets/project-bigdaddycup.jpg',
-      description: "Interactive fast-casual restaurant web app featuring dynamic menu filtering, custom cup builder configurator, branch locator, franchise ROI calculator, and an authenticated customer portal with simulated real-time order tracking.",
-      tag: 'Web Development · Brand UI · Food E-Commerce · Order Tracking',
+      what: 'A restaurant design where visitors search the menu, find a branch and try a sample order with tracking.',
+      part: 'I designed and built the pages for practice. Orders are simulated, and this is not an official brand website.',
+      tag: 'JavaScript · Tailwind CSS · Responsive design',
       url: 'https://sleepy-builder.github.io/bigdaddycup_website/',
-      actionText: "Visit Big Daddy's Cup ↗"
+      code: 'https://github.com/Sleepy-Builder/bigdaddycup_website',
+      actionText: 'Open sample site ↗'
     },
     {
-      title: 'E-COMMERCE, FRANCHISING & INVENTORY',
-      subtitle: 'Digital Product Distribution, Online Storefronts & Practical Operations',
-      badge: 'BUSINESS OPERATIONS · DIGITAL SALES',
-      visualClass: 'visual-commerce',
+      title: 'Online selling and franchising',
+      subtitle: 'Business experience',
+      kind: 'Work experience',
+      tone: 'is-work',
+      badge: 'BUSINESS OPERATIONS',
       image: '',
-      description: 'Experience in online selling and digital product sales, paired with hands-on experience in franchising and inventory management.',
-      tag: 'E-Commerce · Digital Sales · Franchising · Inventory',
+      what: 'Selling digital products online, and working with a franchise and its inventory.',
+      part: 'This helps me understand what small businesses need from their software.',
+      tag: 'E-commerce · Franchising · Inventory',
       url: '#contact',
-      actionText: 'Discuss Business Software ↗'
+      actionText: 'Contact me ↗'
     }
   ],
   certificates: [

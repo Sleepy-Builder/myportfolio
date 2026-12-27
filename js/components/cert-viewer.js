@@ -28,7 +28,7 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
       </div>
       <div class="cert-viewer-body">
         <div class="cert-viewer-stage" id="cert-viewer-stage"></div>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center">
+        <div class="cert-viewer-links">
           <a class="btn btn-primary" id="cert-verify-link" hidden target="_blank" rel="noopener noreferrer">Verify Credential &nearr;</a>
           <a class="btn btn-outline" id="cert-pdf-link" hidden target="_blank" rel="noopener noreferrer">Open Official PDF &nearr;</a>
         </div>
@@ -82,19 +82,19 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
       const viewer = utils.$('cert-viewer');
       if (!viewer) return;
 
-      if (utils.$('viewer-title')) utils.$('viewer-title').textContent = cert.title;
-      if (utils.$('viewer-meta')) utils.$('viewer-meta').textContent = `${cert.issuer} · Issued ${cert.date}`;
+      if (utils.$('cert-viewer-title')) utils.$('cert-viewer-title').textContent = cert.title;
+      if (utils.$('cert-viewer-sub')) utils.$('cert-viewer-sub').textContent = `${cert.issuer} · Issued ${cert.date}`;
 
-      const stage = utils.$('viewer-stage');
+      const stage = utils.$('cert-viewer-stage');
       if (stage) {
         if (utils.hasValidImage(cert.image)) {
-          stage.innerHTML = `<img src="${cert.image}" alt="${cert.title}" style="max-height:68vh;max-width:100%;object-fit:contain;border-radius:12px;box-shadow:var(--shadow-md);" />`;
+          stage.innerHTML = `<img src="${cert.image}" alt="${cert.title}">`;
         } else {
           stage.innerHTML = `
             <div class="cert-placeholder" style="height:260px;">
               <div class="cert-seal">✦</div>
-              <span style="font:600 13px var(--font-mono);color:#fdba74">OFFICIALLY VERIFIED CREDENTIAL</span>
-              <p style="margin:4px 0 0;color:rgba(255,255,255,0.7);font-size:12px">${cert.issuer}</p>
+              <span style="font:600 13px var(--font-mono);color:#0d0e10">OFFICIALLY VERIFIED CREDENTIAL</span>
+              <p style="margin:4px 0 0;color:#3f444b;font-size:12px">${cert.issuer}</p>
             </div>
           `;
         }

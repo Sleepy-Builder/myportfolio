@@ -1,58 +1,68 @@
 /* ==========================================================================
-   Design Tokens & Theme Variables (Warm Ivory & Soft Slate)
+   Design Tokens: white page with blue and teal (light) and navy glass (dark)
    ========================================================================== */
 
 :root {
-  /* Default Theme: Warm Editorial Studio */
-  --bg: #f6f4ef;
-  --bg-alt: #ece9e1;
-  --surface: rgba(255, 255, 255, 0.88);
+  --bg: #ffffff;
+  --bg-alt: #eef3ff;
+  --page: #ffffff;
+  --glass: linear-gradient(#fff, #fff);
+  --blue-glass: linear-gradient(135deg, #3563f0, #1d3fc4 55%, #0b7f9c);
+  --navy-glass: linear-gradient(135deg, #1d327f, #0f1c4a 55%, #0d4a66);
+  --edge: #cdd8f3;
+  --surface: #ffffff;
   --surface-strong: #ffffff;
-  --surface-dark: #1b1c22;
-  --surface-dark-2: #24262f;
-  --text: #15161a;
-  --text-secondary: #525663;
-  --text-muted: #7c8190;
+  --surface-dark: #0f1c4a;
+  --surface-dark-2: #0d3a5c;
+  --text: #0e1633;
+  --text-secondary: #2c3757;
+  --text-muted: #3f4a6e;
   --text-on-dark: #f8fafc;
-  --accent: #ea580c;
-  --accent-light: #fb923c;
-  --accent-2: #4f46e5;
-  --accent-3: #0d9488;
-  --accent-glow: rgba(234, 88, 12, 0.22);
-  --border: rgba(21, 22, 26, 0.09);
-  --border-strong: rgba(21, 22, 26, 0.16);
-  --hero-aura: radial-gradient(circle at 50% 42%, rgba(251, 146, 60, 0.42) 0%, rgba(253, 224, 71, 0.24) 36%, rgba(199, 210, 254, 0.2) 64%, transparent 78%);
-  --shadow-sm: 0 8px 24px rgba(20, 22, 28, 0.05);
-  --shadow-lg: 0 24px 60px rgba(20, 22, 28, 0.09);
+  --accent: #2350e0;
+  --accent-hover: #1a3cb0;
+  --accent-light: #9fd8ff;
+  --accent-2: #0d9488;
+  --accent-3: #0b7a70;
+  --accent-glow: rgba(35, 80, 224, 0.28);
+  --on-accent: #ffffff;
+  --border: rgba(13, 14, 16, 0.12);
+  --border-strong: rgba(13, 14, 16, 0.28);
+  --hero-aura: radial-gradient(circle at 50% 45%, #8fb4ff80 0%, #7fe0d34d 36%, transparent 70%);
+  --shadow-sm: 0 1px 3px #0e163314, 0 10px 26px #1d3fc41c;
+  --shadow-lg: 0 20px 48px #1d3fc433;
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 28px;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --font-mono: var(--font-sans);
 }
 
-/* Soft Charcoal Studio Mode (Balanced Slate) */
 html[data-theme="slate"] {
-  --bg: #1c1e26;
-  --bg-alt: #16181f;
-  --surface: rgba(36, 39, 50, 0.88);
-  --surface-strong: #262936;
-  --surface-dark: #14161d;
-  --surface-dark-2: #1f222d;
-  --text: #f4f4f6;
-  --text-secondary: #b0b5c4;
-  --text-muted: #7e8496;
-  --text-on-dark: #ffffff;
-  --accent: #f97316;
-  --accent-light: #fdba74;
-  --accent-2: #818cf8;
-  --accent-3: #2dd4bf;
-  --accent-glow: rgba(249, 115, 22, 0.26);
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --hero-aura: radial-gradient(circle at 50% 42%, rgba(234, 88, 12, 0.36) 0%, rgba(129, 140, 248, 0.22) 48%, transparent 76%);
-  --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.25);
-  --shadow-lg: 0 28px 68px rgba(0, 0, 0, 0.38);
+  --bg: #0e1430;
+  --bg-alt: #24316a;
+  --page: linear-gradient(120deg, #1c2856 0 12%, #0c122c 30%, #17264f 44%, #0a1026 62%, #14304a 76%, #0d1430);
+  --glass: linear-gradient(135deg, #ffffff26, #ffffff0f 45%, #ffffff1a);
+  --edge: #ffffff33;
+  --surface: #1a2550e6;
+  --surface-strong: #1b2654;
+  --surface-dark: #0a1026;
+  --surface-dark-2: #14304a;
+  --text: #f3f6ff;
+  --text-secondary: #c2cbe8;
+  --text-muted: #a5b0d4;
+  --accent: #8fb0ff;
+  --accent-hover: #b3c9ff;
+  --accent-light: #9fd8ff;
+  --accent-2: #5eead4;
+  --accent-3: #5eead4;
+  --accent-glow: rgba(143, 176, 255, 0.25);
+  --on-accent: #0e1633;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.3);
+  --hero-aura: radial-gradient(circle at 50% 45%, #4f7bff59 0%, #14b8a633 40%, transparent 68%);
+  --shadow-sm: 0 8px 24px #00000066, inset 0 1px 0 #ffffff1f;
+  --shadow-lg: 0 18px 44px #00000080, inset 0 1px 0 #ffffff1f;
 }
