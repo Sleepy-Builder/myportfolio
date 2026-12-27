@@ -139,14 +139,17 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
       lastX = e.clientX;
       dragStartPos = currentPos;
       velocity = 0;
-      track.classList.add('is-dragging');
-      try { track.setPointerCapture(e.pointerId); } catch (err) {}
     };
 
     const onPointerMove = (e) => {
       if (!isPointerDown) return;
       const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) isDragging = true;
+      if (Math.abs(dx) <= 6 && !isDragging) return;
+      if (!isDragging) {
+        isDragging = true;
+        track.classList.add('is-dragging');
+        try { track.setPointerCapture(e.pointerId); } catch (err) {}
+      }
       velocity = e.clientX - lastX;
       lastX = e.clientX;
       currentPos = dragStartPos - dx;
@@ -174,7 +177,7 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
 
     track.addEventListener('pointerdown', onPointerDown);
     track.addEventListener('pointermove', onPointerMove);
-    track.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointerup', onPointerUp);
     track.addEventListener('pointercancel', onPointerUp);
 
     shell.addEventListener('wheel', (e) => {
@@ -241,8 +244,8 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
         ? `<img src="${cert.image}" alt="${cert.title}" loading="lazy">`
         : `<div class="cert-placeholder">
              <div class="cert-seal">✦</div>
-             <span style="font:600 11.5px var(--font-mono);color:#fdba74">VERIFIED CREDENTIAL</span>
-             <small style="color:rgba(255,255,255,0.68);font-size:11px">${cert.issuer}</small>
+             <span style="font:600 11.5px var(--font-mono);color:#0d0e10">VERIFIED CREDENTIAL</span>
+             <small style="color:#3f444b;font-size:11px">${cert.issuer}</small>
            </div>`;
 
       article.innerHTML = `

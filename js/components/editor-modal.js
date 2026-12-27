@@ -45,32 +45,32 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
           <div class="field-grid">
             <label class="field">Project 1 Title<input name="p0title" maxlength="100"></label>
             <label class="field">Project 1 Tags<input name="p0tag" maxlength="100"></label>
-            <label class="field full">Project 1 Description<textarea name="p0description" maxlength="700"></textarea></label>
+            <label class="field full">Project 1 Description<textarea name="p0what" maxlength="700"></textarea></label>
             <label class="field full">Project 1 URL<input name="p0url" type="url"></label>
 
             <label class="field">Project 2 Title<input name="p1title" maxlength="100"></label>
             <label class="field">Project 2 Tags<input name="p1tag" maxlength="100"></label>
-            <label class="field full">Project 2 Description<textarea name="p1description" maxlength="700"></textarea></label>
+            <label class="field full">Project 2 Description<textarea name="p1what" maxlength="700"></textarea></label>
             <label class="field full">Project 2 URL<input name="p1url" type="url"></label>
 
             <label class="field">Project 3 Title<input name="p2title" maxlength="100"></label>
             <label class="field">Project 3 Tags<input name="p2tag" maxlength="100"></label>
-            <label class="field full">Project 3 Description<textarea name="p2description" maxlength="700"></textarea></label>
+            <label class="field full">Project 3 Description<textarea name="p2what" maxlength="700"></textarea></label>
             <label class="field full">Project 3 URL<input name="p2url" type="url"></label>
 
             <label class="field">Project 4 Title<input name="p3title" maxlength="100"></label>
             <label class="field">Project 4 Tags<input name="p3tag" maxlength="100"></label>
-            <label class="field full">Project 4 Description<textarea name="p3description" maxlength="700"></textarea></label>
+            <label class="field full">Project 4 Description<textarea name="p3what" maxlength="700"></textarea></label>
             <label class="field full">Project 4 URL<input name="p3url" type="url"></label>
 
             <label class="field">Project 5 Title<input name="p4title" maxlength="100"></label>
             <label class="field">Project 5 Tags<input name="p4tag" maxlength="100"></label>
-            <label class="field full">Project 5 Description<textarea name="p4description" maxlength="700"></textarea></label>
+            <label class="field full">Project 5 Description<textarea name="p4what" maxlength="700"></textarea></label>
             <label class="field full">Project 5 URL<input name="p4url" type="url"></label>
 
             <label class="field">Project 6 Title<input name="p5title" maxlength="100"></label>
             <label class="field">Project 6 Tags<input name="p5tag" maxlength="100"></label>
-            <label class="field full">Project 6 Description<textarea name="p5description" maxlength="700"></textarea></label>
+            <label class="field full">Project 6 Description<textarea name="p5what" maxlength="700"></textarea></label>
             <label class="field full">Project 6 URL<input name="p5url" type="url"></label>
           </div>
 
@@ -134,7 +134,7 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
     }
     if (Array.isArray(data.projects)) {
       data.projects.forEach((p, i) => {
-        for (const k of ['title', 'description', 'tag', 'url']) {
+        for (const k of ['title', 'what', 'tag', 'url']) {
           if (form.elements.namedItem('p' + i + k)) form.elements.namedItem('p' + i + k).value = p[k] || '';
         }
       });
@@ -154,7 +154,7 @@ window.PortfolioApp.components = window.PortfolioApp.components || {};
       if (form.elements.namedItem(k)) result[k] = form.elements.namedItem(k).value.trim();
     }
     result.projects = result.projects.map((p, i) => {
-      for (const k of ['title', 'description', 'tag', 'url']) {
+      for (const k of ['title', 'what', 'tag', 'url']) {
         if (form.elements.namedItem('p' + i + k)) p[k] = form.elements.namedItem('p' + i + k).value.trim();
       }
       return p;

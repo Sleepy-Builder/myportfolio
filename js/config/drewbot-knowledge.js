@@ -21,23 +21,13 @@ FEATURED PROJECTS & WORKS:
    - Real-time water telemetry, water safety metrics, spatial mapping for households in Southern Leyte, and predictive forecasting models.
    - Live URL: https://waterwatch.tortor.org
 
-2. Apex Horizon Motors (Virtual Showroom & Concierge):
-   - Frontend Developer: Built with Vue 3 and Tailwind CSS.
-   - Authentic curated luxury car inventory, verified VIN checks, live financing/loan calculator, side-by-side vehicle comparison engine, and 24/7 AI virtual concierge.
-   - Live URL: https://sleepy-builder.github.io/car_dealership/
+2. Apex Horizon Motors: example school project, web design. A made-up car dealership site (sample cars and prices) with car comparison and a payment estimate. https://sleepy-builder.github.io/car_dealership/
 
-3. EaseStay (Luxury Hotel & Resort Booking):
-   - Full-Stack Web Developer.
-   - Luxury oceanfront suites booking, real-time rate calculator, amenities galleries, spa booking, and mobile-optimized hospitality UI.
-   - Live URL: https://sleepy-builder.github.io/hotel/
+3. EaseStay: web design project. A sample hotel site with rooms, gallery, dining and a booking form. https://sleepy-builder.github.io/hotel/
 
-4. Uncle Brew PH (Specialty Coffee & Franchise):
-   - Coffee brand experience, dynamic drinks menu, interactive pricing, nationwide branch locator, and digital franchise application portal.
-   - Live URL: https://sleepy-builder.github.io/unclebrew-website/
+4. Uncle Brew: example school project, web design. A coffee shop design with menu, branch list and drink builder. Not an official brand website. https://sleepy-builder.github.io/unclebrew-website/
 
-5. Big Daddy's Cup / BDC (Cheesy Silog & Orders Portal):
-   - Interactive fast-casual comfort food web app with custom cup builder configurator, branch locator, franchise ROI calculator, and customer order tracking portal.
-   - Live URL: https://sleepy-builder.github.io/bigdaddycup_website/
+5. Big Daddy's Cup: example school project, web design. A burger and silog restaurant design with menu search and simulated orders. Not an official brand website. https://sleepy-builder.github.io/bigdaddycup_website/
 
 6. E-Commerce, Franchising & Inventory Systems:
    - Practical operational experience managing digital product distribution, online retail storefronts, franchise business operations with House of Franchise (HOF), and inventory tracking systems (SKU stock levels, fulfillment rates).
@@ -53,7 +43,7 @@ TECHNICAL SKILLS & TOOLKIT:
 - Google AI Essentials (5-Course Specialization): Coursera verified (Prompting, AI Productivity, Responsible AI, Staying Ahead of the AI Curve).
 - IBM: Introduction to Web Development (HTML, CSS, JS) & Data Analytics Foundations.
 - University of California, Irvine (UC Irvine): The Arduino Platform and C Programming.
-- Akamai Technologies: Introduction to IT Security & Edge Network Security.
+- Akamai Technologies: Introduction to IT Security.
 - University of Washington: Guided Website Development Project.
 
 CONTACT INFORMATION:
@@ -85,28 +75,12 @@ window.PortfolioApp.config.getDrewBotFallbackAnswer = function(query) {
 
   // Apex Horizon Motors
   if (q.includes('apex') || q.includes('car') || q.includes('dealership') || q.includes('motors') || q.includes('vehicle')) {
-    return `<strong>Apex Horizon Motors &middot; Modern Virtual Car Dealership</strong><br>
-    A sophisticated automotive platform crafted by Andrew using <strong>Vue 3</strong> and <strong>Tailwind CSS</strong>.<br><br>
-    Key Features:
-    <ul>
-      <li>Curated real-world luxury &amp; sports car inventory with verified VINs.</li>
-      <li>Interactive loan/financing payment estimator &amp; amortization calculator.</li>
-      <li>Side-by-side vehicle comparison engine &amp; integrated 24/7 virtual concierge.</li>
-      <li><strong>Live Demo:</strong> <a href="https://sleepy-builder.github.io/car_dealership/" target="_blank" rel="noopener noreferrer">sleepy-builder.github.io/car_dealership &#x2197;</a></li>
-    </ul>`;
+    return `<strong>Apex Horizon Motors &middot; example school project (web design)</strong><br>A made-up car dealership site Andrew designed and built. Visitors can browse and compare cars and estimate a monthly payment. The cars and prices are samples.<br><br><a href="https://sleepy-builder.github.io/car_dealership/" target="_blank" rel="noopener noreferrer">Open the sample site &#x2197;</a>`;
   }
 
   // EaseStay Resort
   if (q.includes('easestay') || q.includes('hotel') || q.includes('resort') || q.includes('booking') || q.includes('room')) {
-    return `<strong>EaseStay &middot; Accessible Luxury Hotel &amp; Resort</strong><br>
-    A responsive hospitality platform designed and built by Andrew to deliver a five-star booking experience.<br><br>
-    Key Features:
-    <ul>
-      <li>Room &amp; oceanfront suite reservation portal with real-time rate calculations.</li>
-      <li>Interactive resort amenities showcase, wellness spa, and gourmet dining galleries.</li>
-      <li>Mobile-first architecture built for seamless guest discovery and reservation.</li>
-      <li><strong>Live Demo:</strong> <a href="https://sleepy-builder.github.io/hotel/" target="_blank" rel="noopener noreferrer">sleepy-builder.github.io/hotel &#x2197;</a></li>
-    </ul>`;
+    return `<strong>EaseStay &middot; web design project</strong><br>A sample hotel site Andrew designed and built, with rooms, a gallery, dining and a booking form.<br><br><a href="https://sleepy-builder.github.io/hotel/" target="_blank" rel="noopener noreferrer">Open the sample site &#x2197;</a>`;
   }
 
   // House of Franchise (HOF) & Franchising
@@ -123,37 +97,23 @@ window.PortfolioApp.config.getDrewBotFallbackAnswer = function(query) {
 
   // Uncle Brew
   if (q.includes('uncle brew') || q.includes('coffee') || q.includes('cafe')) {
-    return `<strong>Uncle Brew PH &middot; Specialty Coffee &amp; Franchise Portal</strong><br>
-    A specialty coffee shop web application created by Andrew featuring:
-    <ul>
-      <li>Interactive drinks menu with dynamic categories and pricing.</li>
-      <li>Branch listings with geographic availability across the Philippines.</li>
-      <li>Prospective franchisee inquiry and digital onboarding funnel.</li>
-      <li><strong>Live Demo:</strong> <a href="https://sleepy-builder.github.io/unclebrew-website/" target="_blank" rel="noopener noreferrer">sleepy-builder.github.io/unclebrew-website &#x2197;</a></li>
-    </ul>`;
+    return `<strong>Uncle Brew &middot; example school project (web design)</strong><br>A coffee shop design with a drinks menu, branch list and drink builder. It is not an official brand website.<br><br><a href="https://sleepy-builder.github.io/unclebrew-website/" target="_blank" rel="noopener noreferrer">Open the sample site &#x2197;</a>`;
   }
 
   // Big Daddy's Cup
   if (q.includes('big daddy') || q.includes('cup') || q.includes('food') || q.includes('restaurant') || q.includes('silog')) {
-    return `<strong>Big Daddy's Cup (BDC) &middot; Cheesy Silog &amp; Orders Portal</strong><br>
-    A high-energy fast-casual restaurant web app featuring:
-    <ul>
-      <li>Interactive custom comfort food cup builder configurator.</li>
-      <li>Live menu filtering and branch location finder.</li>
-      <li>Franchise ROI calculator and customer portal with simulated order tracking.</li>
-      <li><strong>Live Demo:</strong> <a href="https://sleepy-builder.github.io/bigdaddycup_website/" target="_blank" rel="noopener noreferrer">sleepy-builder.github.io/bigdaddycup_website &#x2197;</a></li>
-    </ul>`;
+    return `<strong>Big Daddy&#39;s Cup &middot; example school project (web design)</strong><br>A burger and silog restaurant design with menu search, a branch finder and simulated orders. It is not an official brand website.<br><br><a href="https://sleepy-builder.github.io/bigdaddycup_website/" target="_blank" rel="noopener noreferrer">Open the sample site &#x2197;</a>`;
   }
 
   // Projects General
   if (q.includes('project') || q.includes('work') || q.includes('built') || q.includes('portfolio') || q.includes('demo')) {
-    return `Andrew has delivered several live platforms and business systems:
+    return `Here are Andrew's projects. WaterWatch is a live system. The others are sample websites he designed:
     <ul>
       <li><strong>WaterWatch GIS:</strong> Web-based GIS water monitoring &amp; predictive forecasting (<a href="https://waterwatch.tortor.org" target="_blank" rel="noopener noreferrer">waterwatch.tortor.org &#x2197;</a>).</li>
-      <li><strong>Apex Horizon Motors:</strong> Modern Vue 3 &amp; Tailwind car dealership platform (<a href="https://sleepy-builder.github.io/car_dealership/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
-      <li><strong>EaseStay Resort:</strong> Luxury hotel booking and hospitality showcase (<a href="https://sleepy-builder.github.io/hotel/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
-      <li><strong>Uncle Brew:</strong> Coffee brand experience and franchising portal (<a href="https://sleepy-builder.github.io/unclebrew-website/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
-      <li><strong>Big Daddy's Cup:</strong> Food e-commerce with custom cup configurator (<a href="https://sleepy-builder.github.io/bigdaddycup_website/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
+      <li><strong>Apex Horizon Motors:</strong> Example school project, car dealership design (<a href="https://sleepy-builder.github.io/car_dealership/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
+      <li><strong>EaseStay Resort:</strong> Sample hotel website design (<a href="https://sleepy-builder.github.io/hotel/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
+      <li><strong>Uncle Brew:</strong> Example school project, coffee shop design (<a href="https://sleepy-builder.github.io/unclebrew-website/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
+      <li><strong>Big Daddy's Cup:</strong> Example school project, restaurant design (<a href="https://sleepy-builder.github.io/bigdaddycup_website/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
       <li><strong>E-Commerce &amp; Inventory:</strong> Hands-on operational experience with digital goods sales and practical stock tracking.</li>
     </ul>`;
   }
@@ -165,8 +125,8 @@ window.PortfolioApp.config.getDrewBotFallbackAnswer = function(query) {
       <li><strong>Frontend:</strong> Vue 3, React, Tailwind CSS, Bootstrap, JavaScript (ES6+), Modern CSS3 &amp; HTML5.</li>
       <li><strong>Backend:</strong> Laravel, PHP, Node.js, Python, C#, Java, RESTful API architecture.</li>
       <li><strong>Database &amp; Data:</strong> MySQL, Supabase, Data Analytics Foundations (IBM certified).</li>
-      <li><strong>Specialized:</strong> GIS spatial mapping, Arduino platform &amp; C programming (UC Irvine certified), Network Security (Akamai certified).</li>
-      <li><strong>Leadership:</strong> Agile project management (University of Washington certified), stakeholder communications, franchising workflows.</li>
+      <li><strong>Specialized:</strong> GIS spatial mapping, Arduino platform &amp; C programming (UC Irvine certified), IT security basics (Akamai course).</li>
+      <li><strong>Leadership:</strong> Project management on WaterWatch, stakeholder communications, franchising workflows.</li>
     </ul>`;
   }
 
@@ -188,8 +148,8 @@ window.PortfolioApp.config.getDrewBotFallbackAnswer = function(query) {
       <li><strong>Google AI Essentials:</strong> 5-Course Specialization (Prompting, Productivity with AI, Responsible AI, Staying Ahead of the AI Curve).</li>
       <li><strong>IBM:</strong> Introduction to Web Development (HTML, CSS, JS) &amp; Data Analytics Foundations.</li>
       <li><strong>University of California, Irvine (UC Irvine):</strong> The Arduino Platform and C Programming.</li>
-      <li><strong>Akamai:</strong> Network Security &amp; Edge Delivery.</li>
-      <li><strong>University of Washington:</strong> Web Project Management.</li>
+      <li><strong>Akamai:</strong> Introduction to IT Security.</li>
+      <li><strong>University of Washington:</strong> Guided Website Development Project.</li>
     </ul>`;
   }
 

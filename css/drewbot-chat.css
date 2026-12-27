@@ -48,7 +48,7 @@
   height: 28px;
   min-width: 28px;
   border-radius: 8px;
-  background-color: #ea580c;
+  background-color: var(--accent);
   color: #ffffff;
   font-size: 15px;
   display: flex;
@@ -60,7 +60,7 @@
 /* User Message Avatar — Soft Slate */
 .drewbot-msg.user-msg .drewbot-msg-avatar {
   background-color: #f1f5f9;
-  color: #ea580c;
+  color: var(--accent);
   font-weight: 700;
   font-size: 11px;
   border: 1px solid #cbd5e1;
@@ -81,9 +81,9 @@
   border-top-left-radius: 4px;
 }
 
-/* User Message Bubble — Solid Accent Orange (#ea580c) */
+/* User Message Bubble — Solid Accent Orange (var(--accent)) */
 .drewbot-msg.user-msg .drewbot-msg-body {
-  background-color: #ea580c;
+  background-color: var(--accent);
   color: #ffffff;
   font-weight: 500;
   border-top-right-radius: 4px;
@@ -107,7 +107,7 @@
 }
 
 .drewbot-msg-body a {
-  color: #ea580c;
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 600;
@@ -133,12 +133,12 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #ea580c;
+  background-color: var(--accent);
   animation: drewbotBounce 1.2s infinite ease-in-out;
 }
 
-.drewbot-typing-indicator span:nth-child(2) { animation-delay: 0.2s; background-color: #fb923c; }
-.drewbot-typing-indicator span:nth-child(3) { animation-delay: 0.4s; background-color: #fdba74; }
+.drewbot-typing-indicator span:nth-child(2) { animation-delay: 0.2s; background-color: #8b9098; }
+.drewbot-typing-indicator span:nth-child(3) { animation-delay: 0.4s; background-color: #e6e8eb; }
 
 @keyframes drewbotBounce {
   0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
@@ -174,8 +174,8 @@
 }
 
 .drewbot-chat-popup .drewbot-chip:hover {
-  background-color: #ea580c;
-  border-color: #ea580c;
+  background-color: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -200,8 +200,8 @@
 }
 
 .drewbot-chat-popup .drewbot-input-shell:focus-within {
-  border-color: #ea580c;
-  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(35, 80, 224, 0.2);
 }
 
 .drewbot-chat-popup .drewbot-input-field {
@@ -225,7 +225,7 @@
   height: 32px;
   min-width: 32px;
   border-radius: 8px;
-  background-color: #ea580c;
+  background-color: var(--accent);
   border: none;
   color: #ffffff;
   display: flex;
@@ -237,7 +237,7 @@
 
 .drewbot-chat-popup .drewbot-send-btn:hover {
   transform: scale(1.06);
-  background-color: #c2410c;
+  background-color: var(--accent-hover);
 }
 
 /* In-profile subtle pill button — Light Mode */
@@ -247,8 +247,8 @@
   gap: 8px;
   margin-top: 18px;
   background-color: #ffffff;
-  border: 1.5px solid rgba(234, 88, 12, 0.45);
-  color: #ea580c;
+  border: 1.5px solid rgba(35, 80, 224, 0.45);
+  color: var(--accent);
   padding: 8px 16px;
   border-radius: 999px;
   font: 600 12.5px var(--font-body);
@@ -257,15 +257,13 @@
 }
 
 .drewbot-profile-chip-btn:hover {
-  background-color: #ea580c;
-  border-color: #ea580c;
+  background-color: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.25);
+  box-shadow: 0 6px 18px rgba(35, 80, 224, 0.25);
 }
 
 .drewbot-chip-sparkle {
   font-size: 15px;
 }
-
-/* ──────────────────────────────────────────────────────────────────────────

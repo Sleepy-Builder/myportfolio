@@ -119,7 +119,7 @@ body {
 }
 
 .btn-primary:hover {
-  background: #c2410c;
+  background: var(--accent-hover);
   transform: translateY(-2px);
 }
 
@@ -152,7 +152,7 @@ body {
   inset: 0;
   background: radial-gradient(
     600px circle at var(--mouse-x, 0) var(--mouse-y, 0),
-    rgba(234, 88, 12, 0.08),
+    rgba(35, 80, 224, 0.08),
     transparent 40%
   );
   opacity: 0;

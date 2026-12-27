@@ -100,3 +100,5 @@
   font: 600 12px var(--font-mono);
   box-shadow: var(--shadow-lg);
   cursor: pointer;
+  transition: all 0.25s ease;
+}

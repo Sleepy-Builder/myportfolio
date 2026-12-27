@@ -80,7 +80,7 @@ window.PortfolioApp.utils = window.PortfolioApp.utils || {};
     html = html.replace(/(^|[^\*])\*([^\*]+)\*([^\*]|$)/g, '$1<em>$2</em>$3');
 
     // Inline code: `code`
-    html = html.replace(/`([^`]+)`/g, '<code style="background:rgba(234,88,12,0.12);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);font-size:12px;">$1</code>');
+    html = html.replace(/`([^`]+)`/g, '<code style="background:rgba(110,116,124,0.2);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);font-size:12px;">$1</code>');
 
     // Bullet lists: - item or * item
     const lines = html.split('\n');
