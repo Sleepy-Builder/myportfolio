@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -22,28 +23,28 @@
         <span class="brand-mark" aria-hidden="true">AP</span>
         <span>
           <span class="brand-text" id="nav-name">Andrew G. Palaran</span>
-          <span class="brand-sub">SLSU · BSIT '27</span>
+          <span class="brand-sub">SLSU &middot; BSIT '27</span>
         </span>
       </a>
 
       <nav class="nav-links" id="navigation" aria-label="Main navigation">
         <a href="#services">Services</a>
-        <a href="#work">Works</a>
         <a href="#skills">Experience &amp; Skills</a>
+        <a href="#work">Works</a>
         <a href="#certificates">Certificates</a>
         <a href="#about">Education</a>
-        <a href="#contact" class="nav-cta">Contact ↗</a>
+        <a href="#contact" class="nav-cta">Contact &#x2197;</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-pill" id="theme-toggle" type="button" aria-label="Switch color theme">◐ Slate Mode</button>
+        <button class="theme-pill" id="theme-toggle" type="button" aria-label="Switch color theme">&#9679; Slate Mode</button>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
       </div>
     </div>
   </header>
 
   <main id="main" class="wrap">
-    <!-- EDITORIAL HERO SHOWCASE (Inspired by "Madison" & "Creative Director") -->
+    <!-- EDITORIAL HERO SHOWCASE -->
     <section class="hero-shell" aria-labelledby="hero-title" style="padding:0">
       <div class="hero-aura-bg" aria-hidden="true"></div>
 
@@ -63,8 +64,9 @@
           </h1>
 
           <div class="hero-actions">
-            <a href="#work" class="btn btn-primary">Explore Works ↗</a>
+            <a href="#work" class="btn btn-primary">Explore Works &#x2197;</a>
             <a href="#certificates" class="btn btn-outline">Certificates Vault</a>
+            <button type="button" class="btn btn-outline drewbot-hero-btn" id="hero-drewbot-trigger" style="border-color:#ea580c;color:var(--text);cursor:pointer;"><span style="color:#ea580c;margin-right:4px;">🤖</span> Ask DrewBot AI</button>
           </div>
         </div>
 
@@ -74,22 +76,6 @@
           <div class="portrait-halo-2" aria-hidden="true"></div>
           <div class="cutout-wrapper" id="tilt-portrait">
             <img id="portrait-image" src="assets/portrait-cutout.png" alt="Portrait of Andrew G. Palaran">
-          </div>
-
-          <div class="floating-chip chip-gwa">
-            <div class="chip-badge">★</div>
-            <div>
-              <b>GWA 1.403</b>
-              <small>BSIT · SLSU '27</small>
-            </div>
-          </div>
-
-          <div class="floating-chip chip-pm">
-            <div class="chip-badge">◈</div>
-            <div>
-              <b>Project Manager</b>
-              <small>WaterWatch GIS</small>
-            </div>
           </div>
         </div>
 
@@ -144,7 +130,7 @@
         <span class="metric-caption">Expected BSIT Graduation</span>
       </div>
       <div class="metric-box">
-        <span class="metric-num">3<span>+</span></span>
+        <span class="metric-num">4<span>+</span></span>
         <span class="metric-caption">Featured Projects &amp; Ops</span>
       </div>
       <div class="metric-box">
@@ -194,175 +180,47 @@
       </div>
     </section>
 
-    <!-- 02. SELECTED WORKS & PROJECTS -->
-    <section id="work" aria-labelledby="work-title">
-      <div class="section-head">
-        <span class="watermark-title" aria-hidden="true">Projects</span>
-        <div>
-          <div class="eyebrow">02 // SELECTED PROJECTS &amp; EXPERIENCE</div>
-          <h2 id="work-title">Recent Projects.</h2>
-        </div>
-        <p class="section-sub">Live web applications, GIS water forecasting platforms, and commercial operations.</p>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Project 1: WaterWatch -->
-        <article class="studio-card project-card featured">
-          <div class="project-visual visual-gis">
-            <span class="visual-badge">01 / GIS &amp; FORECASTING</span>
-            <div class="project-screenshot-frame">
-              <img src="assets/project-waterwatch.jpg" alt="WaterWatch — Safe Water for Every Household in Maasin">
-            </div>
-          </div>
-          <div class="project-body">
-            <div>
-              <div class="project-meta">
-                <span class="role-tag" id="p0-badge">Project Manager</span>
-                <span style="font:600 11px var(--font-mono);color:var(--accent-3)">● Live Demo</span>
-              </div>
-              <h3 id="p0-title">WaterWatch | GIS Water Monitoring &amp; Forecasting</h3>
-              <p class="project-desc" id="p0-description">
-                Web-based project combining GIS mapping, real-time water monitoring, and predictive forecasting. Served as Project Manager overseeing system delivery.
-              </p>
-              <div class="tag-row">
-                <span class="tag" id="p0-tag">GIS · Water Monitoring · Forecasting · Project Manager</span>
-              </div>
-            </div>
-            <a class="project-link" id="p0-link" href="https://waterwatch.tortor.org" target="_blank" rel="noopener noreferrer">
-              View Live Demo (waterwatch.tortor.org) ↗
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 2: Uncle Brew -->
-        <article class="studio-card project-card">
-          <div class="project-visual visual-coffee">
-            <span class="visual-badge">02 / BRAND WEBSITE</span>
-            <div class="project-screenshot-frame">
-              <img src="assets/project-unclebrew.jpg" alt="Uncle Brew PH — Specialty Coffee and Franchise Website">
-            </div>
-          </div>
-          <div class="project-body">
-            <div>
-              <div class="project-meta">
-                <span class="role-tag" id="p1-badge">Web Developer</span>
-                <span style="font:600 11px var(--font-mono);color:var(--accent-3)">● Live Site</span>
-              </div>
-              <h3 id="p1-title">Uncle Brew | Sample Coffee Shop Website</h3>
-              <p class="project-desc" id="p1-description">
-                Created a sample coffee-shop website featuring an interactive drinks menu, branch listings, and franchising content.
-              </p>
-              <div class="tag-row">
-                <span class="tag" id="p1-tag">Web Development · Brand UI · Franchising</span>
-              </div>
-            </div>
-            <a class="project-link" id="p1-link" href="https://djakshkasj.github.io/unclebrew-website/" target="_blank" rel="noopener noreferrer">
-              Visit Uncle Brew Demo ↗
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 3: E-Commerce & Inventory -->
-        <article class="studio-card project-card">
-          <div class="project-visual visual-commerce" aria-hidden="true">
-            <span class="visual-badge">03 / COMMERCE &amp; INVENTORY</span>
-            <div class="mockup-window">
-              <div class="mockup-bar">
-                <span>DIGITAL SALES &amp; INVENTORY</span>
-                <span>OPERATIONS</span>
-              </div>
-              <div class="gis-chart" style="height:84px">
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-          <div class="project-body">
-            <div>
-              <div class="project-meta">
-                <span class="role-tag" id="p2-badge">Business &amp; Operations</span>
-                <span style="font:600 11px var(--font-mono);color:var(--text-muted)">Practical Experience</span>
-              </div>
-              <h3 id="p2-title">E-Commerce, Franchising &amp; Inventory</h3>
-              <p class="project-desc" id="p2-description">
-                Experience in online selling and digital product sales, paired with hands-on experience in franchising and inventory management.
-              </p>
-              <div class="tag-row">
-                <span class="tag" id="p2-tag">E-Commerce · Digital Sales · Franchising · Inventory</span>
-              </div>
-            </div>
-            <a class="project-link" id="p2-link" href="#contact">
-              Discuss Business Software ↗
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03. EXPERIENCE & SKILLS TABLE (Editorial Style like Ref 3 "Madison") -->
+    <!-- 02. EXPERIENCE & SKILLS BENTO SHOWCASE (Dynamic Component) -->
     <section id="skills" aria-labelledby="skills-title">
       <div class="section-head">
         <span class="watermark-title" aria-hidden="true">Skills</span>
         <div>
-          <div class="eyebrow">03 // TECHNICAL KNOWLEDGE &amp; CAPABILITIES</div>
+          <div class="eyebrow">02 // TECHNICAL STACK &amp; PRACTICAL EXPERIENCE</div>
           <h2 id="skills-title">Experience &amp; Skills.</h2>
         </div>
-        <p class="section-sub">Structured overview of programming languages, frameworks, backend databases, and professional competencies.</p>
+        <p class="section-sub">A comprehensive visual overview of my production stack, artificial intelligence workflows, database environments, project leadership, and business operations.</p>
+      </div>
+      <div class="skills-bento" id="skills-bento"></div>
+    </section>
+
+    <!-- 03. COVERFLOW PROJECTS CAROUSEL (Dynamic Component) -->
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <span class="watermark-title" aria-hidden="true">Projects</span>
+        <div>
+          <div class="eyebrow">03 // SELECTED PROJECTS &amp; EXPERIENCE</div>
+          <h2 id="work-title">Recent Projects.</h2>
+        </div>
+        <p class="section-sub">Interactive showcase of live web platforms, GIS water monitoring systems, and commercial business operations.</p>
       </div>
 
-      <div class="skills-table">
-        <div class="skill-row">
-          <span class="skill-year">01 / LANGUAGES</span>
-          <h3 class="skill-domain">Programming &amp; Runtime</h3>
-          <div class="skill-chips">
-            <span class="skill-pill"><i></i>C#</span>
-            <span class="skill-pill"><i></i>Java</span>
-            <span class="skill-pill"><i></i>PHP</span>
-            <span class="skill-pill"><i></i>Python</span>
-            <span class="skill-pill"><i></i>Laravel</span>
-            <span class="skill-pill"><i></i>React</span>
-            <span class="skill-pill"><i></i>Node.js</span>
-            <span class="skill-pill"><i></i>JavaScript / HTML / CSS</span>
-          </div>
-        </div>
+      <div class="projects-carousel-shell" id="projects-carousel-shell" tabindex="0" role="region" aria-label="Projects 3D Coverflow Carousel">
+        <button class="proj-nav-btn prev" id="proj-prev" type="button" aria-label="Previous project">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="proj-nav-btn next" id="proj-next" type="button" aria-label="Next project">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
 
-        <div class="skill-row">
-          <span class="skill-year">02 / DATA &amp; TOOLS</span>
-          <h3 class="skill-domain">Databases &amp; AI Workflow</h3>
-          <div class="skill-chips">
-            <span class="skill-pill"><i></i>MySQL</span>
-            <span class="skill-pill"><i></i>Supabase</span>
-            <span class="skill-pill"><i></i>VS Code</span>
-            <span class="skill-pill"><i></i>Antigravity</span>
-            <span class="skill-pill"><i></i>AI-Assisted Development</span>
-            <span class="skill-pill"><i></i>GIS Web Mapping</span>
-          </div>
-        </div>
+        <div class="projects-carousel-stage" id="projects-stage"></div>
 
-        <div class="skill-row">
-          <span class="skill-year">03 / PROFESSIONAL</span>
-          <h3 class="skill-domain">Core &amp; Leadership Skills</h3>
-          <div class="skill-chips">
-            <span class="skill-pill"><i></i>Analytical Thinking</span>
-            <span class="skill-pill"><i></i>Leadership &amp; Teamwork</span>
-            <span class="skill-pill"><i></i>Web Development</span>
-            <span class="skill-pill"><i></i>Problem Solving</span>
-            <span class="skill-pill"><i></i>Adaptability &amp; Resilience</span>
-            <span class="skill-pill"><i></i>Taking Initiative</span>
-            <span class="skill-pill"><i></i>Reliability &amp; Punctuality</span>
-            <span class="skill-pill"><i></i>Digital Literacy</span>
-            <span class="skill-pill"><i></i>Time Management &amp; Organization</span>
-          </div>
-        </div>
-
-        <div class="skill-row">
-          <span class="skill-year">04 / ENTERPRISE</span>
-          <h3 class="skill-domain">Business Skills</h3>
-          <div class="skill-chips">
-            <span class="skill-pill"><i></i>E-Commerce</span>
-            <span class="skill-pill"><i></i>Digital Product Selling</span>
-            <span class="skill-pill"><i></i>Franchise Operations</span>
-            <span class="skill-pill"><i></i>Inventory Management</span>
-          </div>
+        <div class="projects-dots" id="projects-dots" role="tablist" aria-label="Project slide navigation">
+          <button class="proj-dot active" type="button" data-slide="0" aria-label="Slide 1: WaterWatch" aria-selected="true"></button>
+          <button class="proj-dot" type="button" data-slide="1" aria-label="Slide 2: Apex Horizon Motors" aria-selected="false"></button>
+          <button class="proj-dot" data-slide="2" type="button" aria-label="Slide 3: EaseStay Resort" aria-selected="false"></button>
+          <button class="proj-dot" data-slide="3" type="button" aria-label="Slide 4: Uncle Brew Cafe" aria-selected="false"></button>
+          <button class="proj-dot" data-slide="4" type="button" aria-label="Slide 5: Big Daddy's Cup" aria-selected="false"></button>
+          <button class="proj-dot" data-slide="5" type="button" aria-label="Slide 6: Practical Operations" aria-selected="false"></button>
         </div>
       </div>
     </section>
@@ -375,7 +233,7 @@
           <div class="eyebrow">04 // ACHIEVEMENTS &amp; RECOGNITION</div>
           <h2 id="cert-title">Certificates &amp; Credentials.</h2>
         </div>
-        <p class="section-sub">Dedicated spaces for your certificates, seminars, and academic honors. Click any card to preview or upload a certificate photo.</p>
+        <p class="section-sub">Verified credentials from Google, IBM, UC Irvine, and Akamai. Browse the single-row carousel or click any credential to view the full certificate and verification link.</p>
       </div>
 
       <div class="cert-toolbar">
@@ -384,11 +242,29 @@
           <button class="filter-btn" type="button" data-filter="ai">Google AI Series (6)</button>
           <button class="filter-btn" type="button" data-filter="technical">Web, Data &amp; Security (5)</button>
         </div>
-        <button class="btn btn-outline" id="manage-certs-btn" type="button">+ Edit / Upload Certificates</button>
+        <div class="cert-toolbar-actions" hidden style="display:none;">
+          <div class="cert-carousel-nav" aria-label="Carousel navigation">
+            <button class="cert-nav-btn" id="cert-prev-btn" type="button" aria-label="Previous certificate" title="Previous certificate">&#x2190;</button>
+            <span class="cert-carousel-counter" id="cert-counter">1 / 11</span>
+            <button class="cert-nav-btn cert-nav-next-pill" id="cert-next-btn" type="button" aria-label="Next certificate (manual slide)" title="Next certificate">Next &#x2192;</button>
+          </div>
+          <button class="btn btn-outline" id="manage-certs-btn" type="button" hidden style="display:none">+ Edit / Upload</button>
+        </div>
       </div>
 
-      <div class="certs-grid" id="certs-grid"></div>
-      <nav class="cert-pagination" id="cert-pagination" aria-label="Certificate pages"></nav>
+      <div class="certs-carousel-shell" id="cert-carousel-shell">
+        <button class="carousel-side-btn side-prev" id="cert-side-prev" type="button" aria-label="Previous certificate" title="Previous certificate">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <div class="certs-carousel-window">
+          <div class="certs-carousel-track" id="certs-grid" role="region" aria-label="Certificates Carousel" tabindex="0"></div>
+        </div>
+
+        <button class="carousel-side-btn side-next" id="cert-side-next" type="button" aria-label="Next certificate" title="Next certificate">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
     </section>
 
     <!-- 05. EDUCATION & PROFILE -->
@@ -399,7 +275,7 @@
           <div class="eyebrow">05 // EDUCATION &amp; BACKGROUND</div>
           <h2 id="about-title">Academic &amp; Profile.</h2>
         </div>
-        <p class="section-sub">Southern Leyte State University — BS Information Technology.</p>
+        <p class="section-sub">Southern Leyte State University &mdash; BS Information Technology.</p>
       </div>
 
       <div class="edu-grid">
@@ -409,7 +285,10 @@
           <p id="about-copy" style="color:var(--text-secondary);margin:0;line-height:1.8">
             Fourth-year BS Information Technology student at Southern Leyte State University, expecting to graduate in 2027. Project manager for WaterWatch, a web-based GIS water monitoring and forecasting project. Experience in web development, e-commerce, franchising, and inventory management, with an interest in practical business software.
           </p>
-          <div class="gwa-pill">★ Verified Academic Standing · GWA: 1.403</div>
+          <div class="gwa-pill">&#9733; Verified Academic Standing &middot; GWA: 1.403</div>
+          <button type="button" class="drewbot-profile-chip-btn" id="drewbot-profile-trigger">
+            <span class="drewbot-chip-sparkle">✨</span> Questions about Andrew? <strong>Chat with DrewBot AI</strong> &#x2197;
+          </button>
         </div>
 
         <div class="studio-card edu-card">
@@ -418,7 +297,7 @@
           <div class="edu-timeline-item">
             <h4 style="margin:0 0 4px;font:700 18px var(--font-display)">BS Information Technology</h4>
             <p style="margin:0 0 4px;color:var(--accent);font:600 13px var(--font-mono)">Southern Leyte State University</p>
-            <p style="margin:0;color:var(--text-secondary);font-size:14px">Fourth Year · Expected Graduation: <strong>2027</strong></p>
+            <p style="margin:0;color:var(--text-secondary);font-size:14px">Fourth Year &middot; Expected Graduation: <strong>2027</strong></p>
             <div class="gwa-pill">Current GWA: 1.403</div>
           </div>
           <div class="edu-timeline-item">
@@ -441,7 +320,7 @@
             </p>
           </div>
           <a class="btn btn-primary" id="contact-button" href="mailto:andrewgpalaran@gmail.com">
-            Get in touch ↗
+            Get in touch &#x2197;
           </a>
         </div>
 
@@ -461,9 +340,9 @@
           <div class="contact-method">
             <span>Online Profiles</span>
             <div style="display:flex;flex-direction:column;gap:4px">
-              <a id="facebook-link" href="https://www.facebook.com/andrew.palaran.5" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-              <a id="github-link" href="https://github.com/djakshkasj" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a id="linkedin-link" hidden target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a id="facebook-link" href="https://www.facebook.com/andrew.palaran.5" target="_blank" rel="noopener noreferrer">Facebook &#x2197;</a>
+              <a id="github-link" href="https://github.com/Sleepy-Builder" target="_blank" rel="noopener noreferrer">GitHub &#x2197;</a>
+              <a id="linkedin-link" href="https://www.linkedin.com/in/andrew-palaran-30b18844a" target="_blank" rel="noopener noreferrer">LinkedIn &#x2197;</a>
             </div>
           </div>
         </div>
@@ -473,93 +352,40 @@
 
   <footer class="wrap footer">
     <a class="signature" href="#main" id="footer-name">Andrew G. Palaran.</a>
-    <span>BS Information Technology · Project Manager · Web &amp; Business Systems</span>
-    <a href="#main" style="color:var(--accent);text-decoration:none;font:600 12px var(--font-mono)">Back to top ↑</a>
+    <span>BS Information Technology &middot; Project Manager &middot; Web &amp; Business Systems</span>
+    <a href="#main" style="color:var(--accent);text-decoration:none;font:600 12px var(--font-mono)">Back to top &#x2191;</a>
   </footer>
 
-  <div class="floating-controls">
-    <button class="fab-btn" id="motion-toggle" type="button" aria-pressed="true">⚡ Motion: ON</button>
-    <button class="fab-btn" id="edit-toggle" type="button">✎ Edit &amp; Certificates</button>
+  <div class="floating-controls" hidden style="display:none !important;">
+    <button class="fab-btn" id="motion-toggle" type="button" aria-pressed="true">&#9889; Motion: ON</button>
+    <button class="fab-btn" id="edit-toggle" type="button">&#9999; Edit &amp; Certificates</button>
   </div>
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <!-- CERTIFICATE LIGHTBOX MODAL -->
-  <dialog id="cert-viewer" aria-labelledby="cert-viewer-title">
-    <div class="editor-head">
-      <div>
-        <h2 id="cert-viewer-title" style="font-size:20px">Certificate Preview</h2>
-        <p id="cert-viewer-sub" style="margin:4px 0 0;font-size:13px;color:var(--text-secondary)">Credential</p>
-      </div>
-      <button type="button" class="close-editor" id="close-cert-viewer" aria-label="Close preview">×</button>
-    </div>
-    <div class="cert-viewer-body">
-      <div class="cert-viewer-stage" id="cert-viewer-stage"></div>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center">
-        <a class="btn btn-primary" id="cert-verify-link" hidden target="_blank" rel="noopener noreferrer">Verify Credential ↗</a>
-        <a class="btn btn-outline" id="cert-pdf-link" hidden target="_blank" rel="noopener noreferrer">Open Official PDF ↗</a>
-        <label class="upload-zone" style="margin-top:0">
-          <span>📷 Upload / Replace Photo</span>
-          <input type="file" id="quick-cert-upload" accept="image/*" hidden>
-        </label>
-      </div>
-    </div>
-  </dialog>
+  <!-- Dynamic Component Mount Targets -->
+  <div id="cert-viewer-root"></div>
+  <div id="editor-modal-root"></div>
+  <div id="drewbot-root"></div>
 
-  <!-- EDITOR MODAL -->
-  <dialog id="editor" aria-labelledby="editor-title">
-    <form id="editor-form">
-      <div class="editor-head">
-        <div>
-          <h2 id="editor-title" style="font-size:20px">Edit Profile &amp; Certificates</h2>
-          <p style="margin:4px 0 0;font-size:13px;color:var(--text-secondary)">Customize your details and attach certificate images.</p>
-        </div>
-        <button type="button" class="close-editor" id="close-editor" aria-label="Close editor">×</button>
-      </div>
-
-      <div class="editor-content">
-        <div class="field-grid">
-          <label class="field">Your Name<input name="name" required maxlength="100"></label>
-          <label class="field">Role / Title<input name="role" required maxlength="120"></label>
-          <label class="field full">Short Introduction<textarea name="intro" required maxlength="900"></textarea></label>
-          <label class="field full">Profile Summary<textarea name="about" required maxlength="1500"></textarea></label>
-          <label class="field">Email<input name="email" type="email"></label>
-          <label class="field">Phone<input name="phone" type="tel"></label>
-          <label class="field">Facebook URL<input name="facebook" type="url"></label>
-          <label class="field">GitHub URL<input name="github" type="url"></label>
-          <label class="field full">LinkedIn URL (optional)<input name="linkedin" type="url"></label>
-        </div>
-
-        <h3>Projects</h3>
-        <div class="field-grid">
-          <label class="field">Project 1 Title<input name="p0title" maxlength="100"></label>
-          <label class="field">Project 1 Tags<input name="p0tag" maxlength="100"></label>
-          <label class="field full">Project 1 Description<textarea name="p0description" maxlength="700"></textarea></label>
-          <label class="field full">Project 1 URL<input name="p0url" type="url"></label>
-
-          <label class="field">Project 2 Title<input name="p1title" maxlength="100"></label>
-          <label class="field">Project 2 Tags<input name="p1tag" maxlength="100"></label>
-          <label class="field full">Project 2 Description<textarea name="p1description" maxlength="700"></textarea></label>
-          <label class="field full">Project 2 URL<input name="p1url" type="url"></label>
-
-          <label class="field">Project 3 Title<input name="p2title" maxlength="100"></label>
-          <label class="field">Project 3 Tags<input name="p2tag" maxlength="100"></label>
-          <label class="field full">Project 3 Description<textarea name="p2description" maxlength="700"></textarea></label>
-          <label class="field full">Project 3 URL<input name="p2url" type="url"></label>
-        </div>
-
-        <h3>Certificates Vault (6 Slots)</h3>
-        <div id="cert-editor-fields" class="field-grid"></div>
-      </div>
-
-      <div class="editor-actions">
-        <button type="submit" class="btn btn-primary">Save Changes</button>
-        <button type="button" class="reset" id="reset">Reset to Defaults</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script id="portfolio-data" type="application/json">null</script>
+  <!-- Modular Client Scripts in Logical Dependency Order -->
+  <script src="js/config/defaults.js"></script>
+  <script src="js/config/skills-data.js"></script>
+  <script src="js/config/ai-tools-data.js"></script>
+  <script src="js/config/drewbot-knowledge.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/services/storage.js"></script>
+  <script src="js/services/drewbot-api.js"></script>
+  <script src="js/components/skills-component.js"></script>
+  <script src="js/components/carousel-projects.js?v=4"></script>
+  <script src="js/components/carousel-certs.js"></script>
+  <script src="js/components/cert-viewer.js"></script>
+  <script src="js/components/editor-modal.js"></script>
+  <script src="js/components/drewbot-widget.js"></script>
+  <script src="js/components/theme.js"></script>
+  <script src="js/components/typewriter.js"></script>
+  <script src="js/components/motion.js?v=6"></script>
+  <script src="js/components/portfolio-renderer.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
