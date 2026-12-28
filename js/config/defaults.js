@@ -6,7 +6,7 @@
 window.PortfolioApp = window.PortfolioApp || {};
 window.PortfolioApp.config = window.PortfolioApp.config || {};
 
-window.PortfolioApp.config.STORAGE_KEY = 'andrew-editorial-portfolio-v16';
+window.PortfolioApp.config.STORAGE_KEY = 'andrew-editorial-portfolio-v17';
 
 window.PortfolioApp.config.defaultData = {
   name: 'Andrew G. Palaran',
@@ -32,6 +32,20 @@ window.PortfolioApp.config.defaultData = {
       tag: 'GIS mapping · Monitoring · Forecasting',
       url: 'https://waterwatch.tortor.org',
       actionText: 'Open live site ↗'
+    },
+    {
+      title: 'SukiPay',
+      subtitle: 'Credit tracker for small stores',
+      kind: 'Live web app · Personal project',
+      tone: 'is-live',
+      badge: 'FULL-STACK WEB APP',
+      image: 'assets/project-sukipay.jpg',
+      what: 'A web app where store owners record customer credit (utang) and payments, and see who still owes them.',
+      part: 'Full-stack developer. I built the pages, login and database with help from AI tools. The names shown are samples.',
+      tag: 'Next.js · React · TypeScript · Supabase',
+      url: 'https://sukipay.vercel.app',
+      code: 'https://github.com/Sleepy-Builder/sukipay',
+      actionText: 'Open live app ↗'
     },
     {
       title: 'Apex Horizon Motors',
