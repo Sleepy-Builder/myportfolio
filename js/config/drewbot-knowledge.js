@@ -95,6 +95,11 @@ window.PortfolioApp.config.getDrewBotFallbackAnswer = function(query) {
     </ul>`;
   }
 
+  // SukiPay
+  if (q.includes('sukipay') || q.includes('suki') || q.includes('utang')) {
+    return `<strong>SukiPay &middot; live personal project</strong><br>A web app that helps small stores track customer credit and payments. Andrew built it full-stack with Next.js, React, TypeScript and Supabase, with help from AI tools.<br><br><a href="https://sukipay.vercel.app" target="_blank" rel="noopener noreferrer">Open the live app &#x2197;</a>`;
+  }
+
   // Uncle Brew
   if (q.includes('uncle brew') || q.includes('coffee') || q.includes('cafe')) {
     return `<strong>Uncle Brew &middot; example school project (web design)</strong><br>A coffee shop design with a drinks menu, branch list and drink builder. It is not an official brand website.<br><br><a href="https://sleepy-builder.github.io/unclebrew-website/" target="_blank" rel="noopener noreferrer">Open the sample site &#x2197;</a>`;
@@ -107,9 +112,10 @@ window.PortfolioApp.config.getDrewBotFallbackAnswer = function(query) {
 
   // Projects General
   if (q.includes('project') || q.includes('work') || q.includes('built') || q.includes('portfolio') || q.includes('demo')) {
-    return `Here are Andrew's projects. WaterWatch is a live system. The others are sample websites he designed:
+    return `Here are Andrew's projects. WaterWatch and SukiPay are live systems. The others are sample websites he designed:
     <ul>
       <li><strong>WaterWatch GIS:</strong> Web-based GIS water monitoring &amp; predictive forecasting (<a href="https://waterwatch.tortor.org" target="_blank" rel="noopener noreferrer">waterwatch.tortor.org &#x2197;</a>).</li>
+      <li><strong>SukiPay:</strong> Credit tracker for small stores, built with Next.js, TypeScript and Supabase (<a href="https://sukipay.vercel.app" target="_blank" rel="noopener noreferrer">sukipay.vercel.app &#x2197;</a>).</li>
       <li><strong>Apex Horizon Motors:</strong> Example school project, car dealership design (<a href="https://sleepy-builder.github.io/car_dealership/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
       <li><strong>EaseStay Resort:</strong> Sample hotel website design (<a href="https://sleepy-builder.github.io/hotel/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
       <li><strong>Uncle Brew:</strong> Example school project, coffee shop design (<a href="https://sleepy-builder.github.io/unclebrew-website/" target="_blank" rel="noopener noreferrer">Live Demo &#x2197;</a>).</li>
